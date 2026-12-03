@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e0e10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LockIn">
+  <meta name="mobile-web-app-capable" content="yes">
+  <!-- 内联空图标：避免浏览器自动请求 /favicon.ico 造成 404 控制台报错 -->
+  <link rel="icon" href="data:,">
+  <title>LockIn</title>
+  <!-- file:// 下静态 manifest 引用会被 CORS 拦截并在控制台报错，故由 app.js 在 http(s) 环境注入 -->
+  <template id="manifest-template"><link rel="manifest" href="manifest.webmanifest"></template>
+  <link rel="stylesheet" href="css/style.css?rev=20261202-v65">
+  <link rel="stylesheet" href="css/studio-fonts.css?rev=20261202-v65">
+  <link rel="stylesheet" href="css/studio.css?rev=20261202-v65">
+  <link rel="stylesheet" href="css/focus-records.css?rev=20261202-v65">
+  <link rel="stylesheet" href="css/achievement-cards.css?rev=20261202-v65">
+</head>
+<body>
+  <!-- 背景层：默认渐变 + 噪点、实拍视频、氛围主题画布、暖色光斑、自定义背景、遮罩 -->
+  <div id="bg-default" aria-hidden="true"></div>
+  <!-- 实拍视频背景（v0.6）：海报垫底、双 video 交叉淡化循环；
+       DOM 位于画布之前且 z-index 同级，画布粒子/天气叠加绘制在视频之上 -->
+  <div id="bg-theme-video" aria-hidden="true">
+    <img id="bg-theme-poster" alt="">
+  </div>
+  <canvas id="bg-theme" aria-hidden="true"></canvas>
+  <div id="bg-glow" aria-hidden="true"></div>
+  <div id="bg-custom" aria-hidden="true">
+    <img id="bg-image" alt="">
+    <video id="bg-video" muted loop playsinline autoplay></video>
+  </div>
+  <div id="bg-mask" aria-hidden="true"></div>
+
+  <!-- Full-viewport treatment; surface canvas is ABOVE the glass, foreground stays crisp. -->
+  <div id="bg-treatment" aria-hidden="true" hidden><div id="glass-material"></div><canvas id="scene-rain" width="1" height="1" aria-hidden="true" hidden></canvas><canvas id="glass-rain"></canvas></div>
+
+  <main id="app">
+    <!-- 右上角设置入口（小圆点） -->
+    <button id="settings-btn" type="button" aria-label="设置" aria-controls="settings-panel" aria-expanded="false"></button>
+
+    <!-- 设置面板：毛玻璃卡片 -->
+    <section id="settings-panel" aria-hidden="true">
+      <!-- 氛围主题：6 个胶囊单选，选中有琥珀描边 -->
+      <div class="panel-row panel-col">
+        <span class="panel-label">氛围</span>
+        <div id="theme-pills" class="theme-pills">
+          <button class="theme-pill" type="button" data-theme="stars" aria-pressed="true">深空星野</button>
+          <button class="theme-pill" type="button" data-theme="dusk" aria-pressed="false">熔金暮色</button>
+          <button class="theme-pill" type="button" data-theme="ocean" aria-pressed="false">幽蓝墨海</button>
+          <button class="theme-pill" type="button" data-theme="rain" aria-pressed="false">雨夜灯影</button>
+          <button class="theme-pill" type="button" data-theme="dunes" aria-pressed="false">静谧沙丘</button>
+          <button class="theme-pill" type="button" data-theme="forest" aria-pressed="false">幽林深处</button>
+        </div>
+      </div>
+      <!-- 音景只在设置内控制；独立于画面主题和专注计时，需手动播放。 -->
+      <section id="audio-panel" class="panel-row panel-col" aria-labelledby="audio-heading">
+        <span id="audio-heading" class="panel-label">音景</span>
+        <div class="audio-pills" role="group" aria-label="音景类型">
+          <button class="opt-pill" type="button" data-sound="rain" aria-pressed="true">雨声</button>
+          <button class="opt-pill" type="button" data-sound="white" aria-pressed="false">白噪声</button>
+          <button class="opt-pill" type="button" data-sound="cafe" aria-pressed="false" aria-label="学习空间，咖啡厅低语环境声">学习空间</button>
+          <button class="opt-pill" type="button" data-sound="waves" aria-pressed="false">海浪声</button>
+        </div>
+        <span class="panel-hint">学习空间 · 咖啡厅低语氛围</span>
+        <div class="panel-head">
+          <button id="audio-play" class="btn-plain" type="button" aria-pressed="false" aria-describedby="audio-status">播放</button>
+          <label class="panel-sub" for="audio-volume">音量 <span id="audio-volume-value" class="panel-value">25%</span></label>
+        </div>
+        <input id="audio-volume" class="range" type="range" min="0" max="100" step="1" value="25" aria-valuetext="25%">
+        <p id="audio-status" class="panel-hint" role="status" aria-live="polite" aria-atomic="true">未播放 · 雨声</p>
+      </section>
+      <!-- 时钟布局 DIY（v0.2）：大小 / 透明度 / 调整位置 / 重置 -->
+      <div class="panel-row panel-col">
+        <span class="panel-label">时钟布局</span>
+        <div class="panel-head">
+          <span class="panel-sub">大小</span>
+          <span id="scale-value" class="panel-value">100%</span>
+        </div>
+        <input id="scale-range" class="range" type="range" min="50" max="130" step="1" value="100">
+        <div class="panel-head">
+          <span class="panel-sub">透明度</span>
+          <span id="opacity-value" class="panel-value">100%</span>
+        </div>
+        <input id="opacity-range" class="range" type="range" min="20" max="100" step="1" value="100">
+        <div class="panel-row">
+          <span class="panel-label">调整位置</span>
+          <label class="panel-toggle">
+            <span class="panel-hint">拖动时钟放到喜欢的位置</span>
+            <input id="layout-toggle" class="checkbox" type="checkbox">
+          </label>
+        </div>
+        <div class="panel-row">
+          <button id="reset-layout" class="btn-plain" type="button">重置布局</button>
+        </div>
+      </div>
+      <!-- 字体：4 个短标签单选，根节点 data-font 驱动 --font-digit -->
+      <div class="panel-row panel-col">
+        <span class="panel-label">字体</span>
+        <div id="font-pills" class="theme-pills">
+          <button class="opt-pill" type="button" data-font="default" aria-pressed="true">默认</button>
+          <button class="opt-pill" type="button" data-font="serif" aria-pressed="false">衬线</button>
+          <button class="opt-pill" type="button" data-font="mono" aria-pressed="false">等宽</button>
+          <button class="opt-pill" type="button" data-font="rounded" aria-pressed="false">圆体</button>
+        </div>
+      </div>
+      <!-- 时间样式：4 个短标签单选，根节点 data-style 驱动纯 CSS 变体 -->
+      <div class="panel-row panel-col">
+        <span class="panel-label">样式</span>
+        <div id="style-pills" class="theme-pills">
+          <button class="opt-pill" type="button" data-style="flip" aria-pressed="true">翻牌</button>
+          <button class="opt-pill" type="button" data-style="simple" aria-pressed="false">简约</button>
+          <button class="opt-pill" type="button" data-style="tube" aria-pressed="false">数码</button>
+          <button class="opt-pill" type="button" data-style="thin" aria-pressed="false">细线</button>
+        </div>
+      </div>
+      <div class="panel-row panel-col">
+        <span class="panel-label">字色</span>
+        <div class="appearance-color-row">
+          <input id="font-color" type="color" value="#ffffff" aria-label="自定义时钟字色">
+          <output id="font-color-value" for="font-color">#ffffff</output>
+          <button id="font-color-reset" class="btn-plain" type="button">重置白色</button>
+        </div>
+      </div>
+      <div class="panel-row panel-col">
+        <span class="panel-label">背景效果</span>
+        <div id="effect-pills" class="theme-pills" role="group" aria-label="全屏背景效果">
+          <button class="opt-pill" type="button" data-effect="none" aria-pressed="true">无</button>
+          <button class="opt-pill" type="button" data-effect="glass" aria-pressed="false">雾玻璃</button>
+          <button class="opt-pill" type="button" data-effect="dim" aria-pressed="false">暗幕</button>
+          <button class="opt-pill" type="button" data-effect="soft" aria-pressed="false">柔光</button>
+        </div>
+      </div>
+      <!-- 节律（v0.5）：昼夜变化 / 天气联动 -->
+      <div class="panel-row panel-col">
+        <span class="panel-label">节律</span>
+        <div class="panel-row">
+          <span class="panel-label">昼夜变化</span>
+          <label class="panel-toggle">
+            <input id="cycle-toggle" class="checkbox" type="checkbox" aria-label="昼夜变化" checked>
+          </label>
+        </div>
+        <!-- 实拍视频背景：每次打开默认开，临时关闭不跨刷新保存 -->
+        <div class="panel-row" id="videobg-row">
+          <span class="panel-label">实拍背景</span>
+          <label class="panel-toggle">
+            <input id="videobg-toggle" class="checkbox" type="checkbox" aria-label="实拍背景" checked>
+          </label>
+        </div>
+        <div class="panel-row">
+          <span class="panel-label">天气联动</span>
+          <label class="panel-toggle">
+            <span class="panel-hint">需联网</span>
+            <input id="weather-toggle" class="checkbox" type="checkbox" aria-label="天气联动">
+          </label>
+        </div>
+        <div id="weather-box" class="weather-box" hidden>
+          <div class="weather-search">
+            <input id="weather-city" class="city-input" type="text" placeholder="输入城市名，如 深圳" maxlength="40">
+            <button id="weather-search" class="btn-plain" type="button">搜索</button>
+          </div>
+          <div id="weather-results" class="weather-results"></div>
+          <span id="weather-status" class="panel-hint">未选择城市</span>
+        </div>
+      </div>
+      <section id="asset-panel" class="panel-row panel-col" aria-labelledby="asset-heading">
+        <span id="asset-heading" class="panel-label">我的素材</span>
+        <div class="library-actions">
+          <button id="import-background" class="btn-plain" type="button">导入背景</button>
+          <button id="import-audio" class="btn-plain" type="button">导入音频</button>
+        </div>
+        <input id="file-input" type="file" multiple accept="image/jpeg,image/png,image/gif,image/webp,image/avif,image/bmp,image/heic,image/heif,image/x-heic,image/x-heif,.heic,.heif,video/mp4,video/x-m4v,video/webm,video/quicktime,video/x-quicktime,video/ogg,.mov,.m4v" aria-label="选择背景文件，可多选" hidden>
+        <input id="audio-file-input" type="file" multiple accept="audio/mpeg,audio/mp4,audio/wav,audio/x-wav,audio/ogg,audio/webm,audio/aac,audio/flac,audio/m4a,audio/x-m4a,audio/x-aac,.m4a,.aac,.wav,.mp3" aria-label="选择环境音频，可多选" hidden>
+        <p id="library-warning" class="panel-hint library-warning" role="status" aria-live="polite" hidden></p>
+        <p id="library-status" class="panel-hint" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+        <section id="video-import-panel" class="video-import-panel" aria-labelledby="video-import-heading" hidden>
+          <span id="video-import-heading" class="panel-label">本地视频优化 / 裁剪</span>
+          <p id="video-import-info" class="panel-hint"></p>
+          <p class="panel-hint">只生成静音背景副本，原文件不变、不上传。保持比例；高质量源以1080p/最高60fps为目标，低分辨率不放大，30fps不升帧。预算不足需手动缩短片段。</p>
+          <fieldset id="video-import-fields" class="video-import-fields" hidden>
+            <legend class="panel-hint">选择片段（秒，最多180秒；不会自动截断）</legend>
+            <label for="video-import-from">开始 <input id="video-import-from" class="city-input" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+            <label for="video-import-to">结束 <input id="video-import-to" class="city-input" type="number" inputmode="decimal" min="0" step="any"></label>
+          </fieldset>
+          <progress id="video-import-progress" class="video-import-progress" max="1" aria-label="本地视频处理进度" hidden></progress>
+          <p id="video-import-status" class="panel-hint" role="status" aria-live="polite" aria-atomic="true"></p>
+          <div class="library-actions">
+            <button id="video-import-start" class="btn-plain" type="button" disabled>生成静音副本</button>
+            <button id="video-import-cancel" class="btn-plain" type="button">取消</button>
+          </div>
+        </section>
+        <div id="asset-list" class="library-list" aria-label="已导入素材"></div>
+      </section>
+      <section id="preset-panel" class="panel-row panel-col" aria-labelledby="preset-heading">
+        <span id="preset-heading" class="panel-label">组合预设</span>
+        <div class="library-actions">
+          <input id="preset-name" class="city-input" type="text" maxlength="64" placeholder="组合名称，如：夜读" aria-label="组合名称" autocomplete="off">
+          <button id="preset-save" class="btn-plain" type="button" aria-label="保存当前组合">保存</button>
+        </div>
+        <p id="preset-status" class="panel-hint" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+        <div id="preset-list" class="library-list" aria-label="已保存组合"></div>
+      </section>
+      <div class="panel-row">
+        <span class="panel-label">缓慢缩放</span>
+        <input id="kenburns-toggle" class="checkbox" type="checkbox" checked>
+      </div>
+      <div id="mask-row" class="panel-row panel-col">
+        <div class="panel-head">
+          <span class="panel-label">遮罩深度</span>
+          <span id="mask-value" class="panel-value">45%</span>
+        </div>
+        <input id="mask-range" class="range" type="range" min="20" max="75" step="1" value="45">
+        <span id="mask-hint" class="panel-hint">导入自定义背景后可用</span>
+      </div>
+      <div class="panel-row">
+        <button id="reset-bg" class="btn-plain" type="button">恢复默认背景</button>
+      </div>
+      <details id="app-about" class="panel-row panel-col">
+        <summary class="panel-hint">关于与发布说明</summary>
+        <button id="lockin-about-discovery" type="button" class="panel-hint" aria-label="探索 LockIn 的小小星标" title="一颗小小的星">✧</button>
+        <p class="panel-hint"><a href="releases/v65.html" target="_blank" rel="noopener">v65 更新说明</a> · <a class="audio-source-link" href="assets/audio/SOURCES.html?rev=20261102-v2" target="_blank" rel="noopener">音频来源与许可</a> · <a href="assets/fonts/SOURCES.html" target="_blank" rel="noopener">字体许可</a></p>
+      </details>
+    </section>
+
+    <!-- 时钟组（v0.2）：光晕 / 翻牌钟 / 状态行整体缩放、位移、调透明度；
+         #today-total 固定在屏幕底部，不进组、不跟随 -->
+    <div id="clock-group" tabindex="0" aria-label="时钟，靠近或轻点显示专注控制；空格开始或暂停">
+      <!-- 时钟背后的极淡环境光晕（相对组定位，跟随组移动/缩放） -->
+      <div id="clock-halo" aria-hidden="true"></div>
+
+      <!-- 主体：翻牌钟（数字由 JS 生成） -->
+      <div id="clock" role="timer" aria-live="off"></div>
+
+      <!-- 日期 / 专注状态行 -->
+      <p id="status-line">
+        <i class="status-dot" aria-hidden="true"></i>
+        <span id="status-text"></span>
+      </p>
+    </div>
+
+    <!-- 控制始终预留原来的高度，靠近 / 轻点 / 键盘聚焦才显现，不移动时钟。 -->
+    <div id="controls" aria-label="专注控制" aria-hidden="true" inert>
+      <div id="focus-actions">
+        <button id="btn-start" type="button">开始专注</button>
+        <button id="btn-pause" type="button" hidden>暂停</button>
+        <button id="btn-resume" type="button" hidden>继续</button>
+        <button id="btn-end" type="button" hidden>结束</button>
+      </div>
+      <div id="focus-goals" role="group" aria-label="专注时长">
+        <button type="button" data-goal="0" aria-pressed="false">自由</button>
+        <button type="button" data-goal="25" aria-pressed="true">25 分</button>
+        <button type="button" data-goal="40" aria-pressed="false">40 分</button>
+        <button type="button" data-goal="60" aria-pressed="false">60 分</button>
+        <button type="button" data-goal="custom" aria-pressed="false" aria-expanded="false" aria-controls="focus-custom">自定义</button>
+      </div>
+      <div id="focus-custom" hidden>
+        <label for="focus-custom-minutes">目标分钟</label>
+        <input id="focus-custom-minutes" type="number" inputmode="numeric" min="1" max="720" step="1" placeholder="1–720" aria-describedby="focus-custom-error">
+        <button id="focus-custom-apply" type="button">确定</button>
+        <span id="focus-custom-error" role="status"></span>
+      </div>
+      <p id="focus-hint">目标倒计时 · 空格开始 / 暂停</p>
+      <div id="focus-recovery" role="group" aria-labelledby="focus-recovery-text" hidden>
+        <p id="focus-recovery-text"></p>
+        <div class="recovery-actions">
+          <button id="btn-recover-count" type="button">计入离开时间并继续</button>
+          <button id="btn-recover-skip" type="button">不计入，保持暂停</button>
+        </div>
+      </div>
+    </div>
+    <p id="focus-storage-warning" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+    <p id="focus-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div id="layout-tools" hidden>
+      <span>正在调整布局 · 拖动时钟，计时不受影响</span>
+      <button id="layout-done" type="button">完成</button>
+    </div>
+  </main>
+
+  <!-- 今日专注累计 -->
+  <p id="today-total"></p>
+
+  <nav id="studio-nav" aria-label="创作、仓库与专注记录"><button type="button" data-studio-open="editor" aria-controls="studio-root">创作</button><button type="button" data-studio-open="collection" aria-controls="studio-root">仓库</button><button id="records-open" type="button" aria-controls="records-root">记录</button></nav>
+  <p id="studio-notice" role="status" aria-live="polite" hidden></p>
+  <section id="studio-root" hidden></section>
+  <section id="records-root" hidden></section>
+  <!-- 卡片组件在仓库内挂载，不提供独立成就导航。 -->
+  <section id="achievement-root" hidden></section>
+
+  <script src="js/focus-records.js?rev=20261202-v65"></script>
+  <script src="js/app.js?rev=20261202-v65"></script>
+  <script src="js/audio.js?rev=20261102-v2&ui=19"></script>
+  <script src="js/video-import.js?rev=20261104-v23"></script>
+  <script src="js/library.js?rev=20261104-v23"></script>
+  <script src="js/studio-brushes.js?rev=20261202-v65"></script>
+  <script src="js/studio-fonts.js?rev=20261202-v65"></script>
+  <script src="js/studio.js?rev=20261202-v65"></script>
+  <script src="js/achievements.js?rev=20261202-v65"></script>
+  <script src="js/focus-records-ui.js?rev=20261202-v65"></script>
+  <script src="js/achievement-cards.js?rev=20261202-v65"></script>
+</body>
+</html>

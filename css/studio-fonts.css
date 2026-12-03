@@ -1,0 +1,62 @@
+/* Full local fonts, not unicode-range subsets. Legacy five names unchanged;
+ * new unhinted derivative primary names explicitly renamed for OFL RFN.
+ * CSS aliases are application identifiers. See ../assets/fonts/SOURCES.html.
+ * No local() sources: artwork never accidentally uses a different installed font.
+ */
+@font-face {
+  font-family: 'LockIn XiaoWei';
+  src: url('../assets/fonts/xiaowei.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'LockIn MaShan';
+  src: url('../assets/fonts/mashan.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'LockIn ZhiMang';
+  src: url('../assets/fonts/zhimang.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'LockIn Caveat';
+  src: url('../assets/fonts/caveat.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* Full upstream SC variable font. Declaring its range lets normal/400 CSS and
+ * Canvas select Regular 400, NOT the font file's ExtraLight 200 default. */
+@font-face {
+  font-family: 'LockIn NotoSerif';
+  src: url('../assets/fonts/noto-serif.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* Authorized full-repertoire unhinted derivative; original geometry retained.
+ * Primary family renamed for OFL RFN. Regular400, no synthesized light weight. */
+@font-face {
+  font-family: 'LockIn ThinHand';
+  src: url('../assets/fonts/chenyuluoyan-2.0-thin.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Unmodified full Yozai Light: physical OS/2 weight300 static outlines.
+ * Deliberately registered as normal400 for the existing shared Canvas/loader
+ * contract; no synthetic thinning, variable axis, outline or metadata edit. */
+@font-face {
+  font-family: 'LockIn YozaiLight';
+  src: url('../assets/fonts/yozai-light.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

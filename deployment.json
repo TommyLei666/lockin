@@ -1,0 +1,377 @@
+{
+  "version": "v65",
+  "revision": "20261202-v65",
+  "cache": "lockin-v65",
+  "files": [
+    {
+      "path": "assets/audio/cafe.data.js",
+      "bytes": 758677,
+      "sha256": "a2af46cf4af0a8cc4f4d24fc4070dfb25e13e74f0ee2c76f09a0bd98c6ccc2f0"
+    },
+    {
+      "path": "assets/audio/cafe.mp3",
+      "bytes": 568886,
+      "sha256": "adc9a90520052015588aabc381b63f70a430ce639e0a29a60a482c4b19242a71"
+    },
+    {
+      "path": "assets/audio/rain.data.js",
+      "bytes": 1015025,
+      "sha256": "8b952f205a1c39a6c764ddca22539921057c85ccddac63f22a25bcc53c7ca611"
+    },
+    {
+      "path": "assets/audio/rain.mp3",
+      "bytes": 761147,
+      "sha256": "d0806a1d9a3982356ca588575131d3cf7a44b01ae164eceaca42a8da7a8cd55c"
+    },
+    {
+      "path": "assets/audio/SOURCES.html",
+      "bytes": 4149,
+      "sha256": "6cd002cd44eb742a10e3a5ae64671af8dd20490e61e2b091df3059820ccfcd21"
+    },
+    {
+      "path": "assets/audio/sources.json",
+      "bytes": 6969,
+      "sha256": "90e228d9c819efd247c6768e4cac3e1c1fa87864453c65eeb9efff334c4d2a43"
+    },
+    {
+      "path": "assets/audio/waves.data.js",
+      "bytes": 1068526,
+      "sha256": "892bdf41f72758c6ce7d3c00bdafa93b334c1d92c66b5902036974dbb4f22d2f"
+    },
+    {
+      "path": "assets/audio/waves.mp3",
+      "bytes": 801271,
+      "sha256": "733de1ae9b5b8b715037b67fdaed57bf84f7ab44230160555a588883b7ef082b"
+    },
+    {
+      "path": "assets/fonts/caveat-OFL.txt",
+      "bytes": 4385,
+      "sha256": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b"
+    },
+    {
+      "path": "assets/fonts/caveat.woff2",
+      "bytes": 173624,
+      "sha256": "cb540014534160df411731ae5d2762026de3d7171e2ad6521ce02de030d0cddc"
+    },
+    {
+      "path": "assets/fonts/chenyuluoyan-2.0-thin.ttf",
+      "bytes": 9149880,
+      "sha256": "f2f35f5e3e1c62cb663bb930a119bb049cd00c91d5d575be5bf18d390b3d8342"
+    },
+    {
+      "path": "assets/fonts/chenyuluoyan-OFL.txt",
+      "bytes": 7205,
+      "sha256": "1c004951ce880507d944ea2cb8463db92ded32ce35d92e561bb28964a75f363b"
+    },
+    {
+      "path": "assets/fonts/manifest.json",
+      "bytes": 40967,
+      "sha256": "86a1553c808437942107ebaa67700f0888bd99864b97e867d385c4a417b9f39f"
+    },
+    {
+      "path": "assets/fonts/mashan-OFL.txt",
+      "bytes": 4397,
+      "sha256": "d7bdb1cee215b689e23c2f95672a6084c790542170648267a55114103d756a08"
+    },
+    {
+      "path": "assets/fonts/mashan.woff2",
+      "bytes": 3248908,
+      "sha256": "18b6b3e0d1064c01fcc63feb9e2a2c2a3a55ab337ff06322d476eca7f886ce3d"
+    },
+    {
+      "path": "assets/fonts/noto-serif-OFL.txt",
+      "bytes": 4350,
+      "sha256": "5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6"
+    },
+    {
+      "path": "assets/fonts/noto-serif.woff2",
+      "bytes": 11032420,
+      "sha256": "4ee9b0921ec9bd3f8b04587c7bc66c62731045e89d74eec054f37fc7a2d26383"
+    },
+    {
+      "path": "assets/fonts/SOURCES.html",
+      "bytes": 16224,
+      "sha256": "c87c8b5ec6f1f41cd4bb2af7b0d8531d1075aead407fc50f194adb8a87ea2193"
+    },
+    {
+      "path": "assets/fonts/xiaowei-OFL.txt",
+      "bytes": 4400,
+      "sha256": "a094514ca57cf8f9c5e8d8d1adab5d8cd3a377297ff016f9df2c05b3ecd77f0a"
+    },
+    {
+      "path": "assets/fonts/xiaowei.woff2",
+      "bytes": 2632620,
+      "sha256": "79d711d321faa24d1471232c228604eacfd56645af4adc64623296f5c87493e3"
+    },
+    {
+      "path": "assets/fonts/yozai-light.ttf",
+      "bytes": 15229134,
+      "sha256": "0efc843308810c04ec394d8af27d0871ada3a9cc4860a226abde88a1bc67b3bd"
+    },
+    {
+      "path": "assets/fonts/yozai-OFL.txt",
+      "bytes": 4497,
+      "sha256": "86b3a0b5162848503241d80ea9a309a6459690ba7dc547940758a6a689a53b02"
+    },
+    {
+      "path": "assets/fonts/zhimang-OFL.txt",
+      "bytes": 4397,
+      "sha256": "10947328199e369a3e6b4a67e8e5507ed99d5bbb264a1f156415aa9b665e4d15"
+    },
+    {
+      "path": "assets/fonts/zhimang.woff2",
+      "bytes": 2300392,
+      "sha256": "ad788da9a55c89824c2a2ce4bb9a87b8f0e7e908a1b199c69c8f9dc9a9ef1d5b"
+    },
+    {
+      "path": "assets/video/dunes.jpg",
+      "bytes": 192493,
+      "sha256": "b90ee1944717d800646c4f97db9fdb4b6cf3e85554158b3850beb873e7ab7b64"
+    },
+    {
+      "path": "assets/video/dunes.mp4",
+      "bytes": 49743470,
+      "sha256": "e3a785af079c716a7f82f19b1bed420155b991c19a15f2be876cbf1f9acee044"
+    },
+    {
+      "path": "assets/video/dusk.jpg",
+      "bytes": 132425,
+      "sha256": "316fabe1407d06be973326c1c9131cf87d8849fd0d96570474df73548ad771a7"
+    },
+    {
+      "path": "assets/video/dusk.mp4",
+      "bytes": 10937689,
+      "sha256": "fd41ed0113b36016172858f2e1980b4ccafadcd364d61708bc30e7ae94270ed8"
+    },
+    {
+      "path": "assets/video/forest.jpg",
+      "bytes": 813883,
+      "sha256": "8779e5e838d334d27bdf06e83b0a13b180553caa517d430ed9669dfe80b4fb7e"
+    },
+    {
+      "path": "assets/video/forest.mp4",
+      "bytes": 93362178,
+      "sha256": "c503413af5e0b5379e4a4f0c06caf0e8aafd306b264a06bce5f7705d03e20606"
+    },
+    {
+      "path": "assets/video/ocean.jpg",
+      "bytes": 343850,
+      "sha256": "162c0acaef177a498e4807ed981e7c3a60ee7e75267a9fc627618ec7cc083c5d"
+    },
+    {
+      "path": "assets/video/ocean.mp4",
+      "bytes": 41351214,
+      "sha256": "6f679925a123b577e140c6ac1e95bd722dee8718d098efc1a01654918c4f3db2"
+    },
+    {
+      "path": "assets/video/rain.jpg",
+      "bytes": 405618,
+      "sha256": "0a2bb7954b62a0d59bc14827161ed89316e5be2e5372a6b3bbf150abd9a25763"
+    },
+    {
+      "path": "assets/video/stars.jpg",
+      "bytes": 99186,
+      "sha256": "7fd13c635666c133f744fd6b3f932d73eb2707e6ba7a07fb0d2b96e439d2a9de"
+    },
+    {
+      "path": "assets/wallpapers/rain-night.jpg",
+      "bytes": 533674,
+      "sha256": "fae3b8478ef2dfde7a612c734a744e9310891b61daf73b7ac0c716e6e934050b"
+    },
+    {
+      "path": "assets/wallpapers/stars-night.jpg",
+      "bytes": 99186,
+      "sha256": "7fd13c635666c133f744fd6b3f932d73eb2707e6ba7a07fb0d2b96e439d2a9de"
+    },
+    {
+      "path": "css/achievement-cards.css",
+      "bytes": 12591,
+      "sha256": "2204e4c56f7a05b03a3881620aef00e6906d83e943e90f400cae3d4496df9fb9"
+    },
+    {
+      "path": "css/focus-records.css",
+      "bytes": 4052,
+      "sha256": "568105f18d6569e2ce43a2504906b9a620df0b5ef3baa2a2f2d2d1abc48f99c3"
+    },
+    {
+      "path": "css/studio-fonts.css",
+      "bytes": 2109,
+      "sha256": "886f69fe9e43283c1320e1dcc5583fe3dc6348a46e038aff8f35ba7d8fae0014"
+    },
+    {
+      "path": "css/studio.css",
+      "bytes": 27811,
+      "sha256": "9fa514e93337d04409b68735351ddb4b8cf7f3f294bcd2f04a04d5a5523d43e6"
+    },
+    {
+      "path": "css/style.css",
+      "bytes": 36461,
+      "sha256": "cc931ee23a819f514febe808b4c096c57f8a6ff8467577fb9eab974920d1e7f3"
+    },
+    {
+      "path": "icons/icon-192.png",
+      "bytes": 2094,
+      "sha256": "838a788c1f8163d9e7ca65f56036292fc55938be4dea4c35b3f57162a9ba0ce7"
+    },
+    {
+      "path": "icons/icon-512.png",
+      "bytes": 6248,
+      "sha256": "49633383c5df6c8067f8b7b984e0cf46cd6f739085afc4b1df7612f108edc83d"
+    },
+    {
+      "path": "index.html",
+      "bytes": 19831,
+      "sha256": "7571991cb8328bd6f1586acc561b742934101bbbe40c30f53c73f2091210b585"
+    },
+    {
+      "path": "js/achievement-cards.js",
+      "bytes": 70164,
+      "sha256": "b1c1894a304a008166f16e148d4b4f78585ebe057c4f83e4330efb4f7c412439"
+    },
+    {
+      "path": "js/achievements.js",
+      "bytes": 27580,
+      "sha256": "6f9cdfb4defdb2176ffec5490d6cec949e0cfe9ded61759a850b79eeba14cfc8"
+    },
+    {
+      "path": "js/app.js",
+      "bytes": 197267,
+      "sha256": "4c09f9a1a9e0d6b710b6ba7a21365ff164f2015d959d8fa611bb1f21bd5a42d5"
+    },
+    {
+      "path": "js/audio.js",
+      "bytes": 23327,
+      "sha256": "9468be2496f13649b9fcc4c9674f943a659e645a9f487b2952062b41751879e8"
+    },
+    {
+      "path": "js/focus-records-ui.js",
+      "bytes": 14212,
+      "sha256": "b47bd3216981579c4972cec710c81a57c612dd1cc5bd97632d9854cb61e75391"
+    },
+    {
+      "path": "js/focus-records.js",
+      "bytes": 15873,
+      "sha256": "c2ef456fff76590c7b5931076ae243e853d0a230532c055c0f9087f6e88e085e"
+    },
+    {
+      "path": "js/library.js",
+      "bytes": 44231,
+      "sha256": "39e25b286a71c8026ebeb154453a6f89573768220eccfd6217f757670fd70762"
+    },
+    {
+      "path": "js/studio-brushes.js",
+      "bytes": 25381,
+      "sha256": "f799cd58e5948f550e5c79aa531fe9623fbc7cd7796fe4d522a37953f40f5441"
+    },
+    {
+      "path": "js/studio-fonts.js",
+      "bytes": 5045,
+      "sha256": "87ad396f1eb5fa85e7817d397475ae4f120bf425fa3a6e4906518302c37099e3"
+    },
+    {
+      "path": "js/studio.js",
+      "bytes": 150200,
+      "sha256": "f8375bbb9c99c9d068b2a97b2165237aecd7f122df438fa5e5e71ff6b4436b58"
+    },
+    {
+      "path": "js/video-import.js",
+      "bytes": 24002,
+      "sha256": "49e836fbe3cc8fefc4b965ab5a6ae4499c96b38c5c61b1713e92ba139912f030"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 544,
+      "sha256": "4de51817c6fe6886b0a531e92b38d5c3dfe698e750a597f812a08d15abfc6c63"
+    },
+    {
+      "path": "releases/v55.html",
+      "bytes": 3086,
+      "sha256": "1c7d029e5c7cf943212fa951f870c771e143fbab4632524ed96472683f8aa724"
+    },
+    {
+      "path": "releases/v57.html",
+      "bytes": 4349,
+      "sha256": "0ebcd22dbd6a55469312077d235b700862674195df032d065819212091356815"
+    },
+    {
+      "path": "releases/v58.html",
+      "bytes": 1772,
+      "sha256": "b684f57afea664c9974bc20f5f7af857e2aaf4a43ce40e03901f49c7ca0df348"
+    },
+    {
+      "path": "releases/v59.html",
+      "bytes": 2083,
+      "sha256": "f0d41307cb8a8547bf41eaca6cbbc0035a5b6878d45668b9c7c1d0d808ba3f94"
+    },
+    {
+      "path": "releases/v60.html",
+      "bytes": 2195,
+      "sha256": "6982512b6ecca824fb98893642de323d8ad15dd60a46809afc5ae02f62cfb85a"
+    },
+    {
+      "path": "releases/v61.html",
+      "bytes": 1322,
+      "sha256": "4e356d29a07117af6b43058cf921128370e54a6fcc30ca57eb1090b97eac835f"
+    },
+    {
+      "path": "releases/v62.html",
+      "bytes": 1222,
+      "sha256": "5ba074a26bf3f6a11a2e07377c5a8ef0a501b3bbfb388075930cf72673044451"
+    },
+    {
+      "path": "releases/v63.html",
+      "bytes": 775,
+      "sha256": "f5e038b0fcda26547aa9ffd9cb250505aa84d0b7a09500c189d9c99a4ca11932"
+    },
+    {
+      "path": "releases/v64.html",
+      "bytes": 827,
+      "sha256": "346892e9667d8d2103abb1a60e397e651d418338e634b477bb29852656de0af0"
+    },
+    {
+      "path": "releases/v65.html",
+      "bytes": 785,
+      "sha256": "76342b48bcf483f17f849bfc2b43b10bbbea46e6f009f026034788c442bdcdde"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 5909,
+      "sha256": "397a6161acd7cce4c43b5f03ce193a0d8f4ff2c48143a797aa6d62d54ea237ef"
+    },
+    {
+      "path": "vendor/mediabunny-1.65.1.min.js",
+      "bytes": 724105,
+      "sha256": "740a83257bcded285d5d08eb2b902ca65de460a9472f8071676bdc6fac5a1e56"
+    },
+    {
+      "path": "vendor/mediabunny-1.65.1.source.tgz",
+      "bytes": 2303392,
+      "sha256": "de54266b60cc7fb5408c5d789a0de0bbcd97389b92c5cb8bddf0ac9064298b34"
+    },
+    {
+      "path": "vendor/mediabunny-LICENSE.txt",
+      "bytes": 16726,
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+    },
+    {
+      "path": "vendor/mediabunny.json",
+      "bytes": 1147,
+      "sha256": "158c98db4dfadb3c9f901b7528f7b48f8d4fa3d4fa15dd1e287ce8b8771eca45"
+    },
+    {
+      "path": "vendor/README.md",
+      "bytes": 1372,
+      "sha256": "e52b84af2db096e8e012514cc63ba8e1dc5c4a1d854a8e3a9ee2a8d47dd67ec1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2232,
+      "sha256": "8192673510741143e00426fd85b8dfa4fc6cb6862274c25131d180eff50fd2fe"
+    },
+    {
+      "path": ".nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

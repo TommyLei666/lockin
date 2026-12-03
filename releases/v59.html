@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LockIn v59 · 高清创作</title>
+<style>body{font:16px/1.8 system-ui,sans-serif;max-width:52rem;margin:3rem auto;padding:0 1.2rem;background:#172129;color:#eef2f0}a{color:#b8d9cc}code{overflow-wrap:anywhere}</style>
+<main>
+<h1>v59 · 高清创作</h1>
+<p>2026-11-16 · 提升创作画布与导出精度，不更改既有作品的内容和排版。</p>
+<ul>
+<li>编辑器和作品详情按实际显示尺寸与屏幕像素倍率重绘；像素倍率最高2，画布最高2400×1500。逻辑画布仍是1200×750，原有文字位置、换行、字号与笔宽不因分辨率提升而改变。</li>
+<li>PNG导出和分享独立以2400×1500重新绘制文字与笔迹，不是将低清预览截图放大。仓库缩略图仍为384×240。</li>
+<li>新读取的场景快照与自选图片保存2400×1500底图，继续使用有界编码和2MiB data URL限制。超限或读取失败会明确提示、保留当前有效底图，不静默换成低清图或无关场景。</li>
+<li>旧1200×750底图与全部旧作品继续兼容，不自动重新读取、迁移或改写。文字和笔迹可以高清重绘，但已丢失的背景细节不能恢复；需要时请明确重新选择原始图片或当前场景。</li>
+<li>继续复用三张绘制缓冲，最大合计10.8MP（原始RGBA约43.2MB；不含原生解码、字体、背景媒体及浏览器其他内存）。无新增连续绘制循环、运行时依赖、账号或云服务；主计时、原始素材和全部字体保持不变。</li>
+</ul>
+<p>本机文件更新不等于已发布、已同步或更新iPad安装版。本轮浏览器本地导航被工具策略拒绝，未绕过策略；隔离DOM和Canvas API回归不能替代原生浏览器PNG像素、Safari/iPad、Apple Pencil或主观观感验收。</p>
+<p><a href="v58.html">v58 · 悠哉 Light</a> · <a href="../assets/fonts/SOURCES.html">字体来源与许可</a> · <a href="../index.html">返回 LockIn</a></p>
+</main>
+</html>

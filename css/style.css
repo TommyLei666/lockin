@@ -1,0 +1,1333 @@
+/* LockIn — 极简暗色专注 PWA 样式
+ * 动画只用 transform / opacity，全部走 GPU 合成层。
+ */
+
+:root {
+  --bg: #0e0e10;
+  --ink: #f2efe8;
+  --clock-ink: #ffffff;
+  --muted: #6b6b70;
+  --amber: #d9a066;
+  --card: #1a1a1d;
+  --digit-size: min(18vw, 160px);
+  --card-w: calc(var(--digit-size) * 0.62);
+  --card-h: calc(var(--digit-size) * 1.24);
+  --card-r: calc(var(--digit-size) * 0.1);
+  /* 遮罩只作用于自定义背景（v0.3）：无自定义背景时由 JS 归 0 */
+  --mask-opacity: 0;
+  /* 安全区（v0.2）：供 JS clamp 拖动位置时读取 */
+  --safe-top: env(safe-area-inset-top);
+  --safe-right: env(safe-area-inset-right);
+  --safe-bottom: env(safe-area-inset-bottom);
+  --safe-left: env(safe-area-inset-left);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  /* 字体切换（v0.3）：三种全系统字体栈，默认 = 现有黑体栈 */
+  --font-serif: Georgia, "Times New Roman", "Songti SC", SimSun, serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace;
+  --font-digit: var(--font);
+}
+
+/* 字体切换（v0.3）：根节点 data-font 驱动 --font-digit；
+   样式规则在前、字体规则在后，显式字体选择优先于数码管的默认等宽 */
+:root[data-style="tube"] {
+  --font-digit: var(--font-mono);
+}
+
+:root[data-font="serif"] {
+  --font-digit: var(--font-serif);
+}
+
+:root[data-font="mono"] {
+  --font-digit: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ============ 背景系统 ============ */
+
+/* 默认背景：深色微渐变 + 细噪点纹理（SVG data-uri） */
+#bg-default {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(165deg, #151519 0%, #0e0e10 48%, #0a0a0c 100%);
+}
+
+#bg-default::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.055;
+  pointer-events: none;
+}
+
+/* 氛围主题画布（v0.1）：层级 bg-default < bg-theme < bg-glow < bg-custom < bg-mask < app；
+   用户导入自定义背景时由 JS 加 .off 隐藏并停画 */
+#bg-theme {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#bg-theme.off {
+  display: none;
+}
+
+/* 实拍视频背景（v0.6）：海报垫底 + 双 video A/B 交叉淡化；
+   z-index 与画布同级且 DOM 在前（画布粒子绘制在视频之上）；
+   自定义背景激活时由 JS 移除 .active 整层隐藏 */
+#bg-theme-video {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#bg-theme-video.active {
+  display: block;
+}
+
+#bg-theme-video img,
+#bg-theme-video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 视频初始透明，canplay 后由 JS 淡入盖住海报 */
+#bg-theme-video video {
+  opacity: 0;
+  transition: opacity 0.8s linear;
+}
+
+/* 缓慢漂移的暖色光斑：32s 一个来回，最高不透明度约 0.12（≤0.15） */
+#bg-glow {
+  position: fixed;
+  inset: -20%;
+  z-index: 2;
+  background: radial-gradient(circle at 38% 42%, rgba(217, 160, 102, 0.12) 0%, rgba(217, 160, 102, 0.05) 38%, transparent 66%);
+  animation: glow-drift 32s ease-in-out infinite alternate;
+  will-change: transform;
+  pointer-events: none;
+}
+
+@keyframes glow-drift {
+  from { transform: translate3d(-5%, -4%, 0) scale(1); }
+  to { transform: translate3d(5%, 4%, 0) scale(1.08); }
+}
+
+/* 自定义背景：图片 / 视频，object-fit: cover 全屏 */
+#bg-custom {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: none;
+  overflow: hidden;
+}
+
+#bg-custom.active {
+  display: block;
+}
+
+#bg-custom img,
+#bg-custom video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 图片的 60s Ken Burns 缓慢缩放（可关） */
+#bg-image.kenburns {
+  transform-origin: center;
+  animation: ken-burns 60s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes ken-burns {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+/* 遮罩：永远压在背景之上，保证数字清晰可读 */
+#bg-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  background: #000;
+  opacity: var(--mask-opacity);
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+/* ============ 主布局 ============ */
+
+#app {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3.2dvh, 34px);
+  padding: calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 14px) calc(env(safe-area-inset-left) + 14px);
+  text-align: center;
+  /* v0.2：缩放后的时钟组在此裁掉，保证文档永不出现溢出/滚动条 */
+  overflow: hidden;
+}
+
+/* 时钟组（v0.2）：包裹光晕 / 翻牌钟 / 状态行，整体做 translate + scale + opacity。
+   位置/缩放只走 transform，透明度只动 opacity，绝不动 top/left/width/height。 */
+#clock-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 3.2dvh, 34px);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* 编辑模式：虚线框提示 + 触摸手势交给 JS 拖拽（平时不改全局触摸行为） */
+#clock-group.editing {
+  touch-action: none;
+  cursor: grab;
+  outline: 1px dashed rgba(217, 160, 102, 0.55);
+  outline-offset: 18px;
+}
+
+#clock-group.dragging {
+  cursor: grabbing;
+}
+
+/* 时钟背后的极淡环境光晕（v0.1）：相对时钟组定位，跟随组移动/缩放；只动 opacity。
+   时钟模式白色 0.04 恒定；专注中琥珀色 0.06→0.12 呼吸（2.6s）；暂停态琥珀静态 */
+#clock-halo {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(92vw, 760px);
+  height: min(92vw, 760px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, currentColor 0%, transparent 66%);
+  color: rgba(255, 255, 255, 0.85);
+  opacity: 0.04;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+#app.focusing #clock-halo,
+#app.paused #clock-halo {
+  color: var(--amber);
+}
+
+#app.focusing #clock-halo {
+  animation: halo-breathe 2.6s ease-in-out infinite;
+}
+
+#app.paused #clock-halo {
+  opacity: 0.09;
+}
+
+@keyframes halo-breathe {
+  0%, 100% { opacity: 0.06; }
+  50% { opacity: 0.12; }
+}
+
+/* ============ 翻牌钟 ============ */
+
+#clock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--digit-size) * 0.07);
+  /* v0.3：翻牌数字 + 冒号跟随字体设置 */
+  font-family: var(--font-digit);
+}
+
+.flip-digit {
+  position: relative;
+  width: var(--card-w);
+  height: var(--card-h);
+  perspective: 520px;
+  border-radius: var(--card-r);
+  background: var(--card);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+/* 四个半片：静态上半 / 静态下半 / 旧上半翻片 / 新下半翻片 */
+.flip-digit .top,
+.flip-digit .bottom,
+.flip-digit .leaf-top,
+.flip-digit .leaf-bottom {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+}
+
+.flip-digit .top,
+.flip-digit .leaf-top {
+  top: 0;
+  border-radius: var(--card-r) var(--card-r) 0 0;
+}
+
+.flip-digit .bottom,
+.flip-digit .leaf-bottom {
+  top: 50%;
+  border-radius: 0 0 var(--card-r) var(--card-r);
+}
+
+.flip-digit .top {
+  z-index: 1;
+  background: linear-gradient(180deg, #212125 0%, #1a1a1d 100%);
+}
+
+.flip-digit .bottom {
+  z-index: 1;
+  background: linear-gradient(180deg, #17171a 0%, #1d1d21 100%);
+}
+
+.flip-digit .leaf-top {
+  z-index: 4;
+  background: linear-gradient(180deg, #242428 0%, #1c1c20 100%);
+  transform-origin: 50% 100%;
+  backface-visibility: hidden;
+  visibility: hidden;
+}
+
+.flip-digit .leaf-bottom {
+  z-index: 3;
+  background: linear-gradient(180deg, #17171a 0%, #1e1e22 100%);
+  transform-origin: 50% 0%;
+  backface-visibility: hidden;
+  visibility: hidden;
+}
+
+/* 翻牌动画：上半片 0 → -90deg 翻下，下半片 90 → 0deg 翻入（总计 330ms，ease-out） */
+.flip-digit.flipping .leaf-top {
+  visibility: visible;
+  animation: flip-top 0.17s ease-out forwards;
+}
+
+.flip-digit.flipping .leaf-bottom {
+  visibility: visible;
+  animation: flip-bottom 0.17s ease-out 0.16s both;
+}
+
+@keyframes flip-top {
+  from { transform: rotateX(0deg); }
+  to { transform: rotateX(-90deg); }
+}
+
+@keyframes flip-bottom {
+  from { transform: rotateX(90deg); }
+  to { transform: rotateX(0deg); }
+}
+
+/* 数字本体：span 高度取整张卡片，让上下两半共享同一条中缝 */
+.flip-digit .top > span,
+.flip-digit .bottom > span,
+.flip-digit .leaf-top > span,
+.flip-digit .leaf-bottom > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 200%;
+  line-height: var(--card-h);
+  text-align: center;
+  font-size: var(--digit-size);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--clock-ink, var(--ink));
+}
+
+.flip-digit .bottom > span,
+.flip-digit .leaf-bottom > span {
+  top: -100%;
+}
+
+/* 中缝 1px 细线 */
+.flip-digit .seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-1px);
+  background: rgba(0, 0, 0, 0.6);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.035);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* 冒号：两个低调小圆点 */
+.clock-colon {
+  width: calc(var(--digit-size) * 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--digit-size) * 0.17);
+}
+
+.clock-colon i {
+  width: calc(var(--digit-size) * 0.082);
+  height: calc(var(--digit-size) * 0.082);
+  border-radius: 50%;
+  background: #46464c;
+}
+
+/* ============ 时间样式变体（v0.3，纯 CSS） ============ */
+/* DOM 结构与 JS 渲染逻辑不变：仅靠 :root[data-style] 切换外观 */
+
+/* 简约数字 / 数码管：无卡片、无阴影、无中缝、隐藏翻片 */
+:root[data-style="thin"] .flip-digit,
+:root[data-style="simple"] .flip-digit,
+:root[data-style="tube"] .flip-digit {
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-style="thin"] .flip-digit .bottom,
+:root[data-style="simple"] .flip-digit .bottom,
+:root[data-style="thin"] .flip-digit .leaf-top,
+:root[data-style="simple"] .flip-digit .leaf-top,
+:root[data-style="thin"] .flip-digit .leaf-bottom,
+:root[data-style="simple"] .flip-digit .leaf-bottom,
+:root[data-style="thin"] .flip-digit .seam,
+:root[data-style="simple"] .flip-digit .seam,
+:root[data-style="tube"] .flip-digit .bottom,
+:root[data-style="tube"] .flip-digit .leaf-top,
+:root[data-style="tube"] .flip-digit .leaf-bottom,
+:root[data-style="tube"] .flip-digit .seam {
+  display: none;
+}
+
+/* 上半片撑满整卡并放开裁切，让单张 span 直接呈现完整数字（无需上下拼接） */
+:root[data-style="thin"] .flip-digit .top,
+:root[data-style="simple"] .flip-digit .top,
+:root[data-style="tube"] .flip-digit .top {
+  height: 100%;
+  overflow: visible;
+  background: none;
+}
+
+/* 禁用 .flipping 的 3D 翻牌动画（翻片已隐藏），改用微透明度过渡 */
+:root[data-style="thin"] .flip-digit.flipping .leaf-top,
+:root[data-style="simple"] .flip-digit.flipping .leaf-top,
+:root[data-style="thin"] .flip-digit.flipping .leaf-bottom,
+:root[data-style="simple"] .flip-digit.flipping .leaf-bottom,
+:root[data-style="tube"] .flip-digit.flipping .leaf-top,
+:root[data-style="tube"] .flip-digit.flipping .leaf-bottom {
+  animation: none;
+}
+
+:root[data-style="thin"] .flip-digit .top > span,
+:root[data-style="simple"] .flip-digit .top > span,
+:root[data-style="tube"] .flip-digit .top > span {
+  transition: opacity 0.18s ease;
+}
+
+:root[data-style="thin"] .flip-digit.flipping .top > span,
+:root[data-style="simple"] .flip-digit.flipping .top > span,
+:root[data-style="tube"] .flip-digit.flipping .top > span {
+  opacity: 0.72;
+}
+
+/* 数码管：轻微同色辉光在下方统一定义，保留固定低透明度；冒号每秒闪烁。 */
+:root[data-style="tube"] .clock-colon {
+  animation: colon-blink 1s ease-in-out infinite;
+}
+
+@keyframes colon-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+/* ============ 日期 / 状态行 ============ */
+
+#status-line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 1.5em;
+  color: var(--muted);
+  font-family: var(--font-digit);
+  font-size: clamp(13px, 1.5vw, 17px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+/* 主题之上文字可读性（v0.1）：状态行 / 今日累计加深色投影 */
+#status-line,
+#today-total {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="stars"] #status-line {
+  color: rgba(242, 239, 232, 0.78);
+  text-shadow: 0 1px 9px rgba(0, 0, 0, 0.78), 0 0 2px rgba(0, 0, 0, 0.45);
+}
+
+#status-line.swap {
+  animation: line-in 0.5s ease both;
+}
+
+@keyframes line-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+#status-line.focusing .status-dot {
+  opacity: 1;
+  animation: breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* ============ 靠近才显现的专注控制 ============ */
+/* 只让 46px 主按钮行参与原有 flex 布局，其余浮在下方；显隐不挪动时钟。 */
+[hidden] { display: none !important; }
+
+#controls {
+  position: relative;
+  flex: 0 0 46px;
+  width: min(440px, 100%);
+  height: 46px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 8;
+  transition: opacity 0.28s ease, visibility 0.28s;
+}
+
+#controls.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* 图片优先：新加的反馈 / 布局工具也随主控件隐身，不在静止画面上常驻。 */
+#focus-feedback,
+#layout-tools { transition: opacity 0.28s ease, visibility 0.28s; }
+#app:not(.focus-ui-visible) #focus-feedback,
+#app:not(.focus-ui-visible) #layout-tools {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#focus-actions,
+#focus-goals,
+.recovery-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#focus-actions { height: 46px; }
+
+#controls button,
+#layout-done {
+  min-height: 44px;
+  min-width: 88px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(24, 24, 27, 0.62);
+  color: #d5d2cc;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+#controls #btn-start,
+#controls #btn-pause,
+#controls #btn-resume {
+  background: rgba(242, 239, 232, 0.13);
+  color: var(--ink);
+}
+
+#controls button:active:not(:disabled),
+#layout-done:active { transform: scale(0.97); }
+#controls button:disabled { opacity: 0.4; cursor: default; }
+#controls #btn-end { color: #aaa8ae; }
+
+#focus-goals {
+  position: absolute;
+  top: 56px;
+  left: 0;
+  right: 0;
+  gap: 5px;
+}
+
+#focus-goals button {
+  min-width: 0;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+#focus-goals button[aria-pressed="true"] {
+  border-color: rgba(217, 160, 102, 0.6);
+  color: #eadfcb;
+  background: rgba(100, 68, 38, 0.3);
+}
+
+#focus-custom {
+  position: absolute;
+  top: 108px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px auto 0;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(20, 20, 24, 0.9);
+  color: #b8b4ae;
+  font-size: 12px;
+}
+
+#focus-custom-minutes {
+  width: 90px;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9px;
+  padding: 0 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px; /* iOS 聚焦输入时不自动放大 */
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+#focus-custom-error { flex-basis: 100%; color: #e2b291; }
+#focus-custom-error:empty { display: none; }
+#focus-hint { position: absolute; top: 56px; left: 0; right: 0; color: #aaa6a0; font-size: 11px; letter-spacing: 0.04em; }
+#focus-goals:not([hidden]) ~ #focus-hint { top: 108px; }
+#focus-custom:not([hidden]) ~ #focus-hint { display: none; }
+
+#focus-recovery {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 14px;
+  border: 1px solid rgba(217, 160, 102, 0.24);
+  border-radius: 16px;
+  background: rgba(20, 20, 24, 0.94);
+  color: #d3cbc0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.recovery-actions { margin-top: 10px; gap: 8px; }
+#focus-recovery button { padding: 0 12px; min-width: 0; font-size: 12px; }
+
+#focus-feedback {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(env(safe-area-inset-bottom) + 52px);
+  z-index: 9;
+  pointer-events: none;
+  color: #dec6a9;
+  font-size: 12px;
+  text-shadow: 0 1px 8px #000;
+}
+
+#layout-tools {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: calc(env(safe-area-inset-bottom) + 36px);
+  z-index: 21;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #d3cbc0;
+  font-size: 12px;
+  text-shadow: 0 1px 8px #000;
+}
+
+#layout-done { border-color: rgba(217, 160, 102, 0.5); color: #eadfcb; }
+button:focus-visible,
+input:focus-visible,
+#clock-group:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 4px;
+}
+
+/* 低矮视口、iPad 分屏及软键盘：控制面板可滚动，不挤动原有时钟布局。 */
+#controls.viewport-dock {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  right: max(12px, env(safe-area-inset-right));
+  bottom: auto;
+  top: var(--controls-dock-top, 50%);
+  width: auto;
+  height: auto;
+  max-height: var(--controls-dock-height, 46dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  border-radius: 16px;
+  background: rgba(16, 16, 20, 0.93);
+}
+
+#controls.viewport-dock #focus-goals,
+#controls.viewport-dock #focus-custom,
+#controls.viewport-dock #focus-hint,
+#controls.viewport-dock #focus-recovery {
+  position: static;
+  margin-top: 8px;
+}
+
+/* 固定停靠时补回原来的 46px 占位，不使时钟组跳动。 */
+#app.controls-docked::after { content: ""; flex: 0 0 46px; height: 46px; }
+
+@media (max-width: 360px) {
+  #focus-goals { gap: 3px; }
+  #focus-goals button { padding: 0 9px; font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #controls, #controls button, #layout-done, #focus-feedback, #layout-tools { transition: none; }
+}
+
+/* ============ 设置入口与面板 ============ */
+
+#settings-btn {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 10px);
+  right: calc(env(safe-area-inset-right) + 10px);
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  z-index: 20;
+  touch-action: manipulation;
+}
+
+#settings-btn::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #797981;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #settings-btn:hover::after { background: #a1a1a8; }
+}
+
+#settings-btn.open::after {
+  background: var(--amber);
+}
+
+#settings-panel {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 64px);
+  right: calc(env(safe-area-inset-right) + 12px);
+  z-index: 20;
+  width: min(320px, calc(100vw - 24px));
+  max-height: min(calc(100dvh - 96px), var(--settings-max-height, 100dvh));
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(24, 24, 27, 0.72);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  backdrop-filter: blur(24px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, -8px, 0) scale(0.98);
+  transition: opacity 0.32s ease, transform 0.32s ease, visibility 0.32s;
+  text-align: left;
+}
+
+#settings-panel.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel-col {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-label {
+  color: #9a9aa1;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.panel-value {
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 时钟布局（v0.2）：滑杆子标签 / 开关旁提示 */
+.panel-sub {
+  color: #7d7d84;
+  font-size: 13px;
+}
+
+.panel-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.panel-hint {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+/* 氛围主题胶囊（v0.1）：单选，选中有琥珀描边 */
+.theme-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 六景固定三列两行；只影响氛围选择，不改变字体/样式胶囊。 */
+#theme-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#theme-pills .theme-pill {
+  min-width: 0;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+.theme-pill,
+.opt-pill {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #a7a7ae;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+
+.theme-pill:hover,
+.opt-pill:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.theme-pill[aria-pressed="true"],
+.opt-pill[aria-pressed="true"] {
+  border-color: var(--amber);
+  color: #eadfcb;
+  background: rgba(217, 160, 102, 0.1);
+}
+
+.btn-plain {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #dedbd4;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.25s ease;
+}
+
+.btn-plain:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+/* 音景仅存在于设置面板内；沿用胶囊、琥珀选中态与面板间距。 */
+#audio-panel .audio-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#audio-panel .opt-pill,
+#audio-play {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+#audio-play {
+  min-width: 88px;
+}
+
+#audio-play[aria-pressed="true"] {
+  border-color: rgba(217, 160, 102, 0.6);
+  color: #eadfcb;
+  background: rgba(217, 160, 102, 0.1);
+}
+
+#audio-volume {
+  min-height: 44px;
+  margin: -6px 0;
+  font-size: 16px;
+}
+
+#audio-volume-value {
+  display: inline-block;
+  min-width: 3.5em;
+  text-align: right;
+}
+
+#audio-status {
+  min-height: 1.5em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+#audio-panel[data-error="true"] #audio-status {
+  color: #e2b291;
+}
+
+#audio-panel .audio-source-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  color: #aaa39a;
+  text-underline-offset: 3px;
+}
+
+#audio-panel .audio-source-link:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 4px;
+}
+
+.checkbox {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--amber);
+  cursor: pointer;
+}
+
+.range {
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  accent-color: var(--amber);
+  cursor: pointer;
+}
+
+/* 遮罩语义修正（v0.3）：无自定义背景时整行置灰 + 提示文案 */
+.panel-row.disabled {
+  opacity: 0.45;
+}
+
+.range:disabled {
+  cursor: default;
+}
+
+/* ============ 今日专注 ============ */
+
+#today-total {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom) + 16px);
+  z-index: 5;
+  text-align: center;
+  color: var(--muted);
+  font-family: var(--font-digit);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+#today-total.show {
+  opacity: 1;
+}
+
+/* ============ 减弱动态 ============ */
+
+@media (prefers-reduced-motion: reduce) {
+  #bg-glow,
+  #bg-image.kenburns {
+    animation: none !important;
+  }
+
+  .flip-digit.flipping .leaf-top,
+  .flip-digit.flipping .leaf-bottom {
+    animation: none !important;
+    visibility: hidden !important;
+  }
+
+  #status-line.swap {
+    animation: none !important;
+  }
+
+  #status-line.focusing .status-dot {
+    animation: none !important;
+    opacity: 1;
+  }
+
+  /* 光晕静态化：不做呼吸动画 */
+  #app.focusing #clock-halo {
+    animation: none !important;
+    opacity: 0.09;
+  }
+
+  #settings-panel,
+  #controls,
+  #today-total,
+  #bg-mask,
+  #clock-halo {
+    transition: none;
+  }
+
+  /* v0.3：数码管冒号闪烁与简约/数码的微透明度过渡同样关闭 */
+  :root[data-style="tube"] .clock-colon {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  :root[data-style="thin"] .flip-digit .top > span,
+  :root[data-style="simple"] .flip-digit .top > span,
+  :root[data-style="tube"] .flip-digit .top > span {
+    transition: none !important;
+  }
+
+  :root[data-style="thin"] .flip-digit.flipping .top > span,
+  :root[data-style="simple"] .flip-digit.flipping .top > span,
+  :root[data-style="tube"] .flip-digit.flipping .top > span {
+    opacity: 1 !important;
+  }
+}
+
+/* ============ 节律（v0.5）：昼夜 / 天气 ============ */
+
+.weather-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.weather-search {
+  display: flex;
+  gap: 8px;
+}
+
+.city-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.city-input:focus {
+  border-color: rgba(217, 160, 102, 0.5);
+}
+
+.weather-results {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.weather-result {
+  min-height: 40px;
+  padding: 0 12px;
+  text-align: left;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  color: #c9c9cf;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.weather-result:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* ============ 实拍视频背景（v0.6） ============ */
+
+/* 「实拍背景」开关行：触摸目标 ≥44px */
+#videobg-row .panel-toggle {
+  min-height: 44px;
+}
+
+/* 设置内素材 / 组合：暗色卡片，窄屏折行，不扩展主画面热区。 */
+.library-list { display: flex; flex-direction: column; gap: 10px; min-width: 0; width: 100%; }
+.library-card { min-width: 0; padding: 9px; border: 1px solid rgba(255,255,255,.08); border-radius: 12px; background: rgba(255,255,255,.025); }
+.library-actions, .library-edit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.library-actions .city-input, .library-edit .city-input { flex: 1 1 140px; width: 0; min-width: 80px; }
+.library-actions .btn-plain, .library-edit .btn-plain, .library-select { min-height: 44px; }
+.library-card > .library-actions { margin-top: 6px; }
+.library-edit { margin-top: 8px; }
+.library-edit > p { flex-basis: 100%; }
+.library-select { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 100%; padding: 4px; text-align: left; white-space: normal; }
+.library-select[aria-pressed="true"] { border-color: rgba(217,160,102,.55); color: var(--ink); }
+.library-thumb { display: flex; align-items: center; justify-content: center; flex: 0 0 52px; width: 52px; height: 44px; overflow: hidden; border-radius: 7px; background: rgba(255,255,255,.05); color: #aaa39a; font-size: 22px; }
+.library-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.library-copy { display: flex; flex-direction: column; min-width: 0; gap: 4px; }
+.library-name { display: block; min-width: 0; color: #d3d0ca; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.library-card .panel-hint { overflow-wrap: anywhere; line-height: 1.6; }
+#asset-panel, #preset-panel { min-width: 0; }
+#library-warning.library-warning, .library-warning { color: #d9a066; }
+#library-warning[hidden], #library-status[hidden], #preset-status[hidden], .library-list:empty { display: none; }
+#preset-save { flex: 0 0 auto; }
+/* 预设四个操作固定一行；不靠挤小触摸高度或省略按钮来省空间。 */
+#preset-list .library-card > .library-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: row;
+  gap: 6px;
+}
+#preset-list .library-card > .library-actions > .btn-plain {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 14px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.library-actions button[aria-disabled="true"] { opacity: .55; }
+.library-card button:focus-visible, .library-edit input:focus-visible { outline: 2px solid rgba(217,160,102,.7); outline-offset: 2px; }
+
+/* 只在超限视频确认期间展开；不占常态设置或主屏空间。 */
+.video-import-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgba(217,160,102,.24);
+  border-radius: 12px;
+  background: rgba(255,255,255,.025);
+  overflow-wrap: anywhere;
+}
+.video-import-panel[hidden], .video-import-fields[hidden], .video-import-progress[hidden] { display: none; }
+.video-import-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+.video-import-fields legend { margin-bottom: 6px; }
+.video-import-fields label { display: flex; flex-direction: column; gap: 4px; min-width: 0; color: #b8b4ae; font-size: 12px; }
+.video-import-fields .city-input { width: 100%; min-width: 0; min-height: 44px; padding: 0 8px; font-size: 16px; }
+.video-import-fields:disabled { opacity: .65; }
+.video-import-panel .library-actions > .btn-plain { flex: 1 1 110px; min-width: 0; padding: 6px 8px; white-space: normal; line-height: 1.4; }
+.video-import-panel button:disabled { opacity: .55; cursor: default; }
+.video-import-progress { width: 100%; max-width: 100%; height: 8px; accent-color: var(--amber); }
+#video-import-info:empty, #video-import-status:empty { display: none; }
+
+/* Four equal, single-line appearance slots. */
+#font-pills, #style-pills, #effect-pills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+#font-pills .opt-pill, #style-pills .opt-pill, #effect-pills .opt-pill {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+:root[data-font="rounded"] {
+  --font-digit: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Segoe UI", sans-serif;
+}
+.clock-colon i { background: var(--clock-ink, #ffffff); }
+:root[data-style="tube"] .flip-digit .top > span {
+  text-shadow: 0 0 12px var(--clock-glow-near, rgba(255,255,255,.38)), 0 0 32px var(--clock-glow-far, rgba(255,255,255,.12));
+}
+:root[data-style="thin"] .flip-digit .top > span { font-weight: 200; text-shadow: none; }
+:root[data-style="thin"] .clock-colon i { width: 2px; height: 2px; }
+#focus-storage-warning {
+  position: fixed;
+  z-index: 25;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 8px 12px;
+  border: 1px solid rgba(239,185,109,.45);
+  border-radius: 10px;
+  color: #f2d5a5;
+  background: rgba(18,18,22,.94);
+  font-size: 12px;
+  line-height: 1.5;
+  pointer-events: none;
+}
+#focus-storage-warning[hidden] { display: none; }
+
+/* Treatments are siblings of #app, never ancestors of the clock. DOM order puts
+   this z4 layer AFTER #bg-mask; #app and #today-total stay at z5 or higher. */
+#bg-treatment {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+#bg-treatment[hidden], #glass-rain[hidden] { display: none; }
+/* High-transmission wet glass: no dark tint, grain or large clear holes.
+   The mask has gentle stationary multi-scale density and sparse vertical washes;
+   scene-sampled lenses live separately above it, never on the clock. */
+#glass-material {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  pointer-events: none;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+:root[data-bg-effect="glass"] #glass-material {
+  display: block;
+  background: rgba(245,250,255,.025);
+  -webkit-backdrop-filter: blur(3px) saturate(1.02) brightness(1.01);
+  backdrop-filter: blur(3px) saturate(1.02) brightness(1.01);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-bg-effect="glass"] #glass-material { background: rgba(245,250,255,.025); }
+}
+:root[data-bg-effect="dim"] #bg-treatment { background: rgba(0, 0, 0, .32); }
+:root[data-bg-effect="soft"] #bg-treatment {
+  background: linear-gradient(145deg, rgba(255, 232, 210, .12), rgba(190, 215, 240, .05));
+}
+#glass-rain { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+.appearance-color-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+#font-color { width: 52px; height: 44px; padding: 3px; border: 1px solid #555; border-radius: 8px; background: transparent; cursor: pointer; }
+#font-color-value { font: 12px var(--font-mono); color: #b8b4ae; }
+#font-color-reset { margin-left: auto; min-height: 44px; white-space: nowrap; }
+#font-color:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+/* Scene rain is above backdrop blur, below wet-glass lenses and foreground UI. */
+#scene-rain { position:absolute; inset:0; z-index:1; width:100%; height:100%; pointer-events:none; filter:none; }
+#scene-rain[hidden] { display:none; }

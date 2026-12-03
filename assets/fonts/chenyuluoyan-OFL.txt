@@ -1,0 +1,136 @@
+LOCKIN BUNDLE NOTICE — reconstructed license documentation, NOT a downloaded upstream license.txt
+
+Modified Version: LockIn Thin Hand / UI label 细手写·繁体.
+Source attribution only: 辰宇落雁 / ChenYuluoyan-2.0-Thin.ttf, internal Version 2.100.
+The original user-downloaded file is untouched. The app ships an explicitly
+authorized, full-repertoire unhinted derivative, NOT a byte-identical original.
+
+Modification: the source has broken TrueType grid-fitting programs; correcting
+maxFunctionDefs alone still caused raster overflow and visibly distorted glyphs.
+Using fontTools 4.68.0 glyf.removeHinting, all per-glyph hint programs were removed.
+The complete fpgm, prep, and cvt tables were removed. Only the seven hint-related
+maxp fields were reset according to fontTools no-hint guidance. Glyph geometry,
+all 10,250 glyphs, cmap, horizontal/vertical metrics and layout tables are retained.
+No subset, glyph substitution, geometry edit or simplified/traditional conversion.
+Removing grid fitting changes rasterization: NOT lossless original pixel output.
+
+OFL Reserved Font Name compliance: ALL existing primary family, unique identifier,
+full, PostScript and typographic-family name records were renamed to nonreserved
+LockIn Thin Hand / LockInThinHand-Regular. WWS/compatible/variation-prefix variants
+would be renamed if present (none in this file). CSS alias is LockIn ThinHand.
+Bilingual author/copyright/license/RFN records and all other nonprimary metadata
+are preserved exactly. Original authors do not endorse this modified version.
+The stable stored ID and legacy asset filename are packaging identifiers only.
+
+Provenance: copyright/name0 and license/name13 below are verbatim from the source.
+No separate upstream license file was retrieved. The complete standard OFL1.1 body
+was copied from the already-local noto-serif-OFL.txt starting at the OFL heading,
+without Noto copyright. This is not a downloaded upstream license.txt. The embedded
+grant explicitly identifies SIL OFL1.1 and RFN '' and 'Chenyuluoyan'; that nonempty
+Reserved Font Name is honored through derivative primary-name replacement.
+The derivative remains entirely under OFL1.1. Keep this copyright/grant/full license
+with distribution; no font-only sale or author endorsement. Generated artwork
+need not be OFL-licensed and need not carry an attribution watermark.
+
+Source SHA-256: 1289e42a6d1ec995d0cb23aee89efc69fc95749fbd54a610057a3e992dc453db
+Derivative SHA-256: f2f35f5e3e1c62cb663bb930a119bb049cd00c91d5d575be5bf18d390b3d8342
+
+BEGIN VERBATIM EMBEDDED COPYRIGHT (name ID 0)
+(c) 2022 王立宇、劉韋辰 版權所有。
+Copyright (c) 2022, Wang, Li-Yu & Liu, Wei-Chen.
+END VERBATIM EMBEDDED COPYRIGHT
+
+BEGIN VERBATIM EMBEDDED LICENSE GRANT (name ID 13)
+The ChenYuluoyan-Thin font is written by Liu, Wei-Chen, created by Wang, Li-Yu, with Reserved Font Names '' and 'Chenyuluoyan'. under SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+END VERBATIM EMBEDDED LICENSE GRANT
+
+BEGIN COMPLETE STANDARD SIL OFL 1.1 BODY
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+END COMPLETE STANDARD SIL OFL 1.1 BODY

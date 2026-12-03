@@ -1,0 +1,1032 @@
+{
+  "schema": 1,
+  "revision": "20261115-v58",
+  "sourceRepository": "https://github.com/google/fonts",
+  "sourceCommit": "d427686494a89f0b7ecb9833273b6aabb83a6350",
+  "format": "mixed",
+  "fullSourceGlyphRepertoire": true,
+  "totalBytes": 43766978,
+  "coverageMethod": "cmap coverage; GB2312 Han from Python gb2312 rows B0-F7; Big5 Han from Python big5 A1-F9, filtered U+4E00-U+9FFF. Character membership is not a typographic/language completeness guarantee.",
+  "fallback": "Missing characters use CSS generic fallback. Three simplified-Chinese display fonts, Caveat Latin/Cyrillic handwriting, and Noto Serif SC printed Song/Ming with the complete official SC locale repertoire; none promises all Unicode CJK or emoji. Character coverage does not imply locale-correct traditional glyph design. Fallback appearance is platform-dependent. ChenYuluoyan is traditional handwriting with significant simplified-Chinese gaps; no simplified/traditional transliteration is performed. Missing characters use platform generic cursive fallback and may look different. Its approved unhinted derivative removes faulty grid fitting and renames primary family to LockIn Thin Hand; native Pillow rendering passed, native browser/Canvas remains unverified; see renderingLimitation. Yozai Light retains all supplied glyphs, with model-assisted supplements and mixed regional forms; complete GB2312/Big5 cmap coverage does not guarantee uniform locale shapes or all Unicode.",
+  "fonts": [
+    {
+      "id": "xiaowei",
+      "label": "宋韵",
+      "cssFamily": "LockIn XiaoWei",
+      "file": "xiaowei.woff2",
+      "bytes": 2632620,
+      "sha256": "79d711d321faa24d1471232c228604eacfd56645af4adc64623296f5c87493e3",
+      "sourceUrl": "https://github.com/google/fonts/blob/d427686494a89f0b7ecb9833273b6aabb83a6350/ofl/zcoolxiaowei/ZCOOLXiaoWei-Regular.ttf",
+      "sourceOriginal": "ZCOOLXiaoWei-Regular.ttf",
+      "sourceBytes": 6313808,
+      "sourceSha256": "a42b620140f493db42f741351dfbf343c0936d58588ee8004b8b2a218d997ff1",
+      "sourceCodepoints": 7016,
+      "sourceGlyphs": 7019,
+      "upstreamRepository": "https://github.com/googlefonts/zcool-xiaowei",
+      "upstreamCommit": "e94fc01eed059b3396129a48f756a46f7737fe2f",
+      "license": {
+        "id": "OFL-1.1",
+        "file": "xiaowei-OFL.txt",
+        "sha256": "a094514ca57cf8f9c5e8d8d1adab5d8cd3a377297ff016f9df2c05b3ecd77f0a",
+        "copyright": "Copyright 2018 The ZCOOL XiaoWei Project Authors (https://github.com/googlefonts/zcool-xiaowei/)",
+        "reservedFontNames": []
+      },
+      "metadata": {
+        "family": "ZCOOL XiaoWei",
+        "fullNames": [
+          "ZCOOL XiaoWei Regular"
+        ],
+        "postScriptNames": [
+          "ZCOOLXiaoWei-Regular"
+        ],
+        "version": [
+          "Version 1.000"
+        ],
+        "designer": "Li Dawei",
+        "weightAxes": []
+      },
+      "conversion": {
+        "fromFormat": "TrueType sfnt",
+        "toFormat": "WOFF2",
+        "tool": "fontTools 4.68.0",
+        "subset": false,
+        "glyphOutlinesUnchanged": true,
+        "cmapUnchanged": true,
+        "nameRecordsUnchanged": true,
+        "horizontalMetricsUnchanged": true,
+        "removedEmptyTables": [
+          "DSIG"
+        ],
+        "note": "Lossless WOFF2 glyph conversion; original names, copyright/license metadata, glyph/layout tables and Caveat variable axis retained. Only an empty zero-signature DSIG table may be omitted by the WOFF2 writer."
+      },
+      "coverage": {
+        "codepoints": 7016,
+        "glyphs": 7019,
+        "codepointSha256": "cecb785ba33792db28c979a0b7a4e68c72a0dc504f71f65dac3880c0309eb5b8",
+        "ascii": {
+          "present": 95,
+          "total": 95,
+          "missingSample": ""
+        },
+        "gb2312Han": {
+          "present": 6763,
+          "total": 6763,
+          "missingSample": ""
+        },
+        "big5Han": {
+          "present": 4383,
+          "total": 13061,
+          "missingSample": "丏丟並丮丱丳丼乂乿亂亃亄亙亞亶亹仈仚仜仩仱仴伀伂伄伅伈伋伒伓伔伕伝伬伭伳伻伾伿佁"
+        },
+        "cjkUnified": {
+          "present": 6763,
+          "total": 20992,
+          "missingSample": "丂丄丅丆丏丒丗丟丠両丣並丩丮丯丱丳丵丷丼乀乁乂乄乆乊乑乕乗乚乛乢乣乤乥乧乨乪乫乬"
+        },
+        "simplifiedSample": {
+          "present": 52,
+          "total": 52,
+          "missingSample": ""
+        },
+        "traditionalSample": {
+          "present": 24,
+          "total": 56,
+          "missingSample": "國夢學寫專愛時書樂溫漢灣畫簡習聽臺萬觀詞詩說讀雲靜願風體鬱鳳龍龜"
+        },
+        "latinExtended": {
+          "present": 0,
+          "total": 336,
+          "missingSample": "ĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħ"
+        },
+        "cyrillic": {
+          "present": 0,
+          "total": 256,
+          "missingSample": "ЀЁЂЃЄЅІЇЈЉЊЋЌЍЎЏАБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧ"
+        }
+      }
+    },
+    {
+      "id": "mashan",
+      "label": "毛笔",
+      "cssFamily": "LockIn MaShan",
+      "file": "mashan.woff2",
+      "bytes": 3248908,
+      "sha256": "18b6b3e0d1064c01fcc63feb9e2a2c2a3a55ab337ff06322d476eca7f886ce3d",
+      "sourceUrl": "https://github.com/google/fonts/blob/d427686494a89f0b7ecb9833273b6aabb83a6350/ofl/mashanzheng/MaShanZheng-Regular.ttf",
+      "sourceOriginal": "MaShanZheng-Regular.ttf",
+      "sourceBytes": 5858048,
+      "sourceSha256": "b844c59bf20bf530e41c20d6ff12b383b23a2e553b9b68cc89f070869213155d",
+      "sourceCodepoints": 7015,
+      "sourceGlyphs": 7017,
+      "upstreamRepository": "https://github.com/googlefonts/mashanzheng",
+      "upstreamCommit": "6bfdbe288f5935c6e9072cdd6ab1aa102a006aab",
+      "license": {
+        "id": "OFL-1.1",
+        "file": "mashan-OFL.txt",
+        "sha256": "d7bdb1cee215b689e23c2f95672a6084c790542170648267a55114103d756a08",
+        "copyright": "Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)",
+        "reservedFontNames": []
+      },
+      "metadata": {
+        "family": "Ma Shan Zheng",
+        "fullNames": [
+          "Ma Shan Zheng Regular"
+        ],
+        "postScriptNames": [
+          "MaShanZheng-Regular"
+        ],
+        "version": [
+          "Version 2.002"
+        ],
+        "designer": "Ma ShanZheng",
+        "weightAxes": []
+      },
+      "conversion": {
+        "fromFormat": "TrueType sfnt",
+        "toFormat": "WOFF2",
+        "tool": "fontTools 4.68.0",
+        "subset": false,
+        "glyphOutlinesUnchanged": true,
+        "cmapUnchanged": true,
+        "nameRecordsUnchanged": true,
+        "horizontalMetricsUnchanged": true,
+        "removedEmptyTables": [],
+        "note": "Lossless WOFF2 glyph conversion; original names, copyright/license metadata, glyph/layout tables and Caveat variable axis retained. Only an empty zero-signature DSIG table may be omitted by the WOFF2 writer."
+      },
+      "coverage": {
+        "codepoints": 7015,
+        "glyphs": 7017,
+        "codepointSha256": "e5f98676898b3cb1732b8df373fd46128cac71beecdb903f0e68d408e63e2161",
+        "ascii": {
+          "present": 95,
+          "total": 95,
+          "missingSample": ""
+        },
+        "gb2312Han": {
+          "present": 6763,
+          "total": 6763,
+          "missingSample": ""
+        },
+        "big5Han": {
+          "present": 4383,
+          "total": 13061,
+          "missingSample": "丏丟並丮丱丳丼乂乿亂亃亄亙亞亶亹仈仚仜仩仱仴伀伂伄伅伈伋伒伓伔伕伝伬伭伳伻伾伿佁"
+        },
+        "cjkUnified": {
+          "present": 6763,
+          "total": 20992,
+          "missingSample": "丂丄丅丆丏丒丗丟丠両丣並丩丮丯丱丳丵丷丼乀乁乂乄乆乊乑乕乗乚乛乢乣乤乥乧乨乪乫乬"
+        },
+        "simplifiedSample": {
+          "present": 52,
+          "total": 52,
+          "missingSample": ""
+        },
+        "traditionalSample": {
+          "present": 24,
+          "total": 56,
+          "missingSample": "國夢學寫專愛時書樂溫漢灣畫簡習聽臺萬觀詞詩說讀雲靜願風體鬱鳳龍龜"
+        },
+        "latinExtended": {
+          "present": 0,
+          "total": 336,
+          "missingSample": "ĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħ"
+        },
+        "cyrillic": {
+          "present": 0,
+          "total": 256,
+          "missingSample": "ЀЁЂЃЄЅІЇЈЉЊЋЌЍЎЏАБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧ"
+        }
+      }
+    },
+    {
+      "id": "zhimang",
+      "label": "行草",
+      "cssFamily": "LockIn ZhiMang",
+      "file": "zhimang.woff2",
+      "bytes": 2300392,
+      "sha256": "ad788da9a55c89824c2a2ce4bb9a87b8f0e7e908a1b199c69c8f9dc9a9ef1d5b",
+      "sourceUrl": "https://github.com/google/fonts/blob/d427686494a89f0b7ecb9833273b6aabb83a6350/ofl/zhimangxing/ZhiMangXing-Regular.ttf",
+      "sourceOriginal": "ZhiMangXing-Regular.ttf",
+      "sourceBytes": 4063532,
+      "sourceSha256": "644e0cae9b40f0b10ab729a01bd32032e3973bac22be3dccae01bf6ae7fde969",
+      "sourceCodepoints": 7015,
+      "sourceGlyphs": 7017,
+      "upstreamRepository": null,
+      "upstreamCommit": null,
+      "license": {
+        "id": "OFL-1.1",
+        "file": "zhimang-OFL.txt",
+        "sha256": "10947328199e369a3e6b4a67e8e5507ed99d5bbb264a1f156415aa9b665e4d15",
+        "copyright": "Copyright 2018 The Zhi Mang Xing Project Authors (https://github.com/googlefonts/zhimangxing)",
+        "reservedFontNames": []
+      },
+      "metadata": {
+        "family": "Zhi Mang Xing",
+        "fullNames": [
+          "Zhi Mang Xing Regular"
+        ],
+        "postScriptNames": [
+          "ZhiMangXing-Regular"
+        ],
+        "version": [
+          "Version 2.001"
+        ],
+        "designer": "Wei Zhimang",
+        "weightAxes": []
+      },
+      "conversion": {
+        "fromFormat": "TrueType sfnt",
+        "toFormat": "WOFF2",
+        "tool": "fontTools 4.68.0",
+        "subset": false,
+        "glyphOutlinesUnchanged": true,
+        "cmapUnchanged": true,
+        "nameRecordsUnchanged": true,
+        "horizontalMetricsUnchanged": true,
+        "removedEmptyTables": [
+          "DSIG"
+        ],
+        "note": "Lossless WOFF2 glyph conversion; original names, copyright/license metadata, glyph/layout tables and Caveat variable axis retained. Only an empty zero-signature DSIG table may be omitted by the WOFF2 writer."
+      },
+      "coverage": {
+        "codepoints": 7015,
+        "glyphs": 7017,
+        "codepointSha256": "e5f98676898b3cb1732b8df373fd46128cac71beecdb903f0e68d408e63e2161",
+        "ascii": {
+          "present": 95,
+          "total": 95,
+          "missingSample": ""
+        },
+        "gb2312Han": {
+          "present": 6763,
+          "total": 6763,
+          "missingSample": ""
+        },
+        "big5Han": {
+          "present": 4383,
+          "total": 13061,
+          "missingSample": "丏丟並丮丱丳丼乂乿亂亃亄亙亞亶亹仈仚仜仩仱仴伀伂伄伅伈伋伒伓伔伕伝伬伭伳伻伾伿佁"
+        },
+        "cjkUnified": {
+          "present": 6763,
+          "total": 20992,
+          "missingSample": "丂丄丅丆丏丒丗丟丠両丣並丩丮丯丱丳丵丷丼乀乁乂乄乆乊乑乕乗乚乛乢乣乤乥乧乨乪乫乬"
+        },
+        "simplifiedSample": {
+          "present": 52,
+          "total": 52,
+          "missingSample": ""
+        },
+        "traditionalSample": {
+          "present": 24,
+          "total": 56,
+          "missingSample": "國夢學寫專愛時書樂溫漢灣畫簡習聽臺萬觀詞詩說讀雲靜願風體鬱鳳龍龜"
+        },
+        "latinExtended": {
+          "present": 0,
+          "total": 336,
+          "missingSample": "ĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħ"
+        },
+        "cyrillic": {
+          "present": 0,
+          "total": 256,
+          "missingSample": "ЀЁЂЃЄЅІЇЈЉЊЋЌЍЎЏАБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧ"
+        }
+      }
+    },
+    {
+      "id": "caveat",
+      "label": "英文手写",
+      "cssFamily": "LockIn Caveat",
+      "file": "caveat.woff2",
+      "bytes": 173624,
+      "sha256": "cb540014534160df411731ae5d2762026de3d7171e2ad6521ce02de030d0cddc",
+      "sourceUrl": "https://github.com/google/fonts/blob/d427686494a89f0b7ecb9833273b6aabb83a6350/ofl/caveat/Caveat[wght].ttf",
+      "sourceOriginal": "Caveat[wght].ttf",
+      "sourceBytes": 403648,
+      "sourceSha256": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
+      "sourceCodepoints": 753,
+      "sourceGlyphs": 1034,
+      "upstreamRepository": "https://github.com/googlefonts/caveat",
+      "upstreamCommit": "59745e818ef7973e11e70cb1358d0e902b56c5fc",
+      "license": {
+        "id": "OFL-1.1",
+        "file": "caveat-OFL.txt",
+        "sha256": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b",
+        "copyright": "Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)",
+        "reservedFontNames": []
+      },
+      "metadata": {
+        "family": "Caveat",
+        "fullNames": [
+          "Caveat Regular"
+        ],
+        "postScriptNames": [
+          "Caveat-Regular"
+        ],
+        "version": [
+          "Version 2.000"
+        ],
+        "designer": "Impallari Type",
+        "weightAxes": [
+          {
+            "tag": "wght",
+            "min": 400.0,
+            "default": 400.0,
+            "max": 700.0
+          }
+        ]
+      },
+      "conversion": {
+        "fromFormat": "TrueType sfnt",
+        "toFormat": "WOFF2",
+        "tool": "fontTools 4.68.0",
+        "subset": false,
+        "glyphOutlinesUnchanged": true,
+        "cmapUnchanged": true,
+        "nameRecordsUnchanged": true,
+        "horizontalMetricsUnchanged": true,
+        "removedEmptyTables": [
+          "DSIG"
+        ],
+        "note": "Lossless WOFF2 glyph conversion; original names, copyright/license metadata, glyph/layout tables and Caveat variable axis retained. Only an empty zero-signature DSIG table may be omitted by the WOFF2 writer."
+      },
+      "coverage": {
+        "codepoints": 753,
+        "glyphs": 1034,
+        "codepointSha256": "1c7ac55e7707fab1f66ee16869fbf8b99ce97080e2edbab1ddeea5bb79173d8d",
+        "ascii": {
+          "present": 95,
+          "total": 95,
+          "missingSample": ""
+        },
+        "gb2312Han": {
+          "present": 0,
+          "total": 6763,
+          "missingSample": "一丁七万丈三上下丌不与丐丑专且丕世丘丙业丛东丝丞丢两严丧丨个丫丬中丰串临丶丸丹为"
+        },
+        "big5Han": {
+          "present": 0,
+          "total": 13061,
+          "missingSample": "一丁七万丈三上下丌不与丏丐丑且丕世丘丙丞丟並丫中丮丰丱串丳丸丹主丼乂乃久乇么之乍"
+        },
+        "cjkUnified": {
+          "present": 0,
+          "total": 20992,
+          "missingSample": "一丁丂七丄丅丆万丈三上下丌不与丏丐丑丒专且丕世丗丘丙业丛东丝丞丟丠両丢丣两严並丧"
+        },
+        "simplifiedSample": {
+          "present": 0,
+          "total": 52,
+          "missingSample": "万专乐习书云体你光写冬凤听喜国夏字学安山平心快想愿时明春月望柔梦水汉注清温爱物画"
+        },
+        "traditionalSample": {
+          "present": 0,
+          "total": 56,
+          "missingSample": "你光冬喜國夏夢字學安寫專山平心快想愛明春時書月望柔樂水注清溫漢灣物畫秋簡繁習聽臺"
+        },
+        "latinExtended": {
+          "present": 186,
+          "total": 336,
+          "missingSample": "ſƀƁƂƃƄƅƆƇƈƉƊƋƌƍƎƐƑƓƔƕƖƗƘƙƚƛƜƝƞƟƠơƢƣƤƥƦƧƨ"
+        },
+        "cyrillic": {
+          "present": 220,
+          "total": 256,
+          "missingSample": "ѠѡѤѥѦѧѨѩѬѭѮѯѰѱѶѷѸѹѺѻѼѽѾѿҀҁ҂҃҄҅҆҇҈҉Ҧҧ"
+        }
+      }
+    },
+    {
+      "id": "noto-serif",
+      "label": "雅宋",
+      "cssFamily": "LockIn NotoSerif",
+      "file": "noto-serif.woff2",
+      "bytes": 11032420,
+      "sha256": "4ee9b0921ec9bd3f8b04587c7bc66c62731045e89d74eec054f37fc7a2d26383",
+      "sourceCommit": "d427686494a89f0b7ecb9833273b6aabb83a6350",
+      "sourceUrl": "https://github.com/google/fonts/blob/d427686494a89f0b7ecb9833273b6aabb83a6350/ofl/notoserifsc/NotoSerifSC[wght].ttf",
+      "sourceOriginal": "NotoSerifSC[wght].ttf",
+      "sourceBytes": 25125512,
+      "sourceSha256": "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9",
+      "sourceCodepoints": 30928,
+      "sourceGlyphs": 31058,
+      "upstreamRepository": "https://www.github.com/notofonts/noto-cjk",
+      "upstreamCommit": "985fa52c81c1d6692ccdd82bc3656e8fb932fd89",
+      "license": {
+        "id": "OFL-1.1",
+        "file": "noto-serif-OFL.txt",
+        "sha256": "5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6",
+        "copyright": "Copyright 2012 Google Inc. All Rights Reserved.",
+        "embeddedCopyright": [
+          "(c) 2017-2024 Adobe (http://www.adobe.com/)."
+        ],
+        "reservedFontNames": []
+      },
+      "metadata": {
+        "family": "Noto Serif SC ExtraLight",
+        "typographicFamily": [
+          "Noto Serif SC"
+        ],
+        "fullNames": [
+          "Noto Serif SC ExtraLight"
+        ],
+        "postScriptNames": [
+          "NotoSerifSC-ExtraLight"
+        ],
+        "version": [
+          "Version 2.003-H1;hotconv 1.1.1;makeotfexe 2.6.0"
+        ],
+        "designer": "Google",
+        "weightAxes": [
+          {
+            "tag": "wght",
+            "min": 200.0,
+            "default": 200.0,
+            "max": 900.0
+          }
+        ],
+        "selectedWeight": 400,
+        "classification": "Upright printed Song/Ming serif; official Simplified Chinese locale repertoire"
+      },
+      "conversion": {
+        "fromFormat": "TrueType sfnt variable",
+        "toFormat": "WOFF2",
+        "tool": "fontTools 4.68.0",
+        "brotliQuality": 11,
+        "subset": false,
+        "glyphOutlinesUnchanged": true,
+        "cmapUnchanged": true,
+        "nameRecordsUnchanged": true,
+        "horizontalMetricsUnchanged": true,
+        "verticalMetricsUnchanged": true,
+        "variationTablesUnchanged": true,
+        "removedEmptyTables": [],
+        "note": "Complete official Google Fonts SC repertoire; lossless WOFF2 conversion with a verified identical transformed stream recompressed at Brotli quality 11, no glyph subset or metadata rename. All non-transformed tables including gvar/HVAR/avar/fvar/STAT and GSUB/GPOS are byte-identical. CSS weight range 200-900 and normal 400 select Regular instead of the file default 200."
+      },
+      "coverage": {
+        "codepoints": 30928,
+        "glyphs": 31058,
+        "codepointSha256": "a85f721c08eae942f929c23585ca4f21c8b23c0c8c019fcc59bd0a1f82eaab4d",
+        "ascii": {
+          "present": 95,
+          "total": 95,
+          "missingSample": ""
+        },
+        "gb2312Han": {
+          "present": 6763,
+          "total": 6763,
+          "missingSample": ""
+        },
+        "big5Han": {
+          "present": 13061,
+          "total": 13061,
+          "missingSample": ""
+        },
+        "cjkUnified": {
+          "present": 20992,
+          "total": 20992,
+          "missingSample": ""
+        },
+        "simplifiedSample": {
+          "present": 52,
+          "total": 52,
+          "missingSample": ""
+        },
+        "traditionalSample": {
+          "present": 56,
+          "total": 56,
+          "missingSample": ""
+        },
+        "latinExtended": {
+          "present": 53,
+          "total": 336,
+          "missingSample": "ĄąĆćĈĉĊċČčĎďĔĕĖėĘęĜĝĞğĠġĢģĤĥĦħĬĭĮįİıĲĳĴĵ"
+        },
+        "cyrillic": {
+          "present": 66,
+          "total": 256,
+          "missingSample": "ЀЂЃЄЅІЇЈЉЊЋЌЍЎЏѐђѓєѕіїјљњћќѝўџѠѡѢѣѤѥѦѧѨѩ"
+        },
+        "cjkExtensionA": {
+          "present": 6592,
+          "total": 6592,
+          "missingSample": ""
+        },
+        "cjkExtensionB": {
+          "present": 52,
+          "total": 42720,
+          "missingSample": "𠀀𠀁𠀂𠀃𠀄𠀅𠀆𠀇𠀈𠀉𠀊𠀋𠀌𠀍𠀎𠀏𠀐𠀑𠀒𠀓𠀔𠀕𠀖𠀗𠀘𠀙𠀚𠀛𠀜𠀝𠀞𠀟𠀠𠀡𠀢𠀣𠀤𠀥𠀦𠀧"
+        }
+      }
+    },
+    {
+      "id": "chenyuluoyan",
+      "label": "细手写·繁体",
+      "cssFamily": "LockIn ThinHand",
+      "file": "chenyuluoyan-2.0-thin.ttf",
+      "format": "truetype",
+      "bytes": 9149880,
+      "sha256": "f2f35f5e3e1c62cb663bb930a119bb049cd00c91d5d575be5bf18d390b3d8342",
+      "sourceUrl": null,
+      "sourceCommit": null,
+      "sourceOriginal": "ChenYuluoyan-2.0-Thin.ttf",
+      "sourceBytes": 9522140,
+      "sourceSha256": "1289e42a6d1ec995d0cb23aee89efc69fc95749fbd54a610057a3e992dc453db",
+      "sourceCodepoints": 10137,
+      "sourceGlyphs": 10250,
+      "sourceProvenance": "User-supplied Downloads file, hash-pinned locally; upstream URL/revision authenticity not independently verified online.",
+      "upstreamRepository": null,
+      "upstreamCommit": null,
+      "license": {
+        "id": "OFL-1.1",
+        "file": "chenyuluoyan-OFL.txt",
+        "sha256": "1c004951ce880507d944ea2cb8463db92ded32ce35d92e561bb28964a75f363b",
+        "copyright": "Copyright (c) 2022, Wang, Li-Yu & Liu, Wei-Chen.",
+        "embeddedCopyright": [
+          "(c) 2022 王立宇、劉韋辰 版權所有。",
+          "Copyright (c) 2022, Wang, Li-Yu & Liu, Wei-Chen."
+        ],
+        "embeddedGrant": "The ChenYuluoyan-Thin font is written by Liu, Wei-Chen, created by Wang, Li-Yu, with Reserved Font Names '' and 'Chenyuluoyan'. under SIL Open Font License, Version 1.1.\n\nThis license is copied below, and is also available with a FAQ at:\nhttp://scripts.sil.org/OFL",
+        "embeddedLicenseUrl": "http://scripts.sil.org/OFL",
+        "reservedFontNames": [
+          "Chenyuluoyan"
+        ],
+        "reservedFontNameDeclarationVerbatim": "'' and 'Chenyuluoyan'",
+        "provenance": "Reconstructed bundle notice: verbatim embedded name0/name13 plus full standard SIL OFL1.1 body from existing local noto-serif-OFL.txt. Not an upstream license.txt download.",
+        "upstreamFullLicenseRetrieved": false,
+        "standardBodySource": "noto-serif-OFL.txt",
+        "standardBodySha256": "b0a140a7ad9326baada9825c2ae5f784335659f54acc8c2152f0c13dfc2626ee",
+        "assessment": "Embedded OFL1.1 allows modified redistribution with complete notice; all primary derivative names replaced to honor RFN Chenyuluoyan, original authors/grant retained without endorsement."
+      },
+      "metadata": {
+        "family": "LockIn Thin Hand",
+        "families": [
+          "LockIn Thin Hand"
+        ],
+        "fullNames": [
+          "LockIn Thin Hand"
+        ],
+        "postScriptNames": [
+          "LockInThinHand-Regular"
+        ],
+        "version": [
+          "Version 2.100"
+        ],
+        "subfamilies": [
+          "Regular"
+        ],
+        "typographicFamily": [
+          "LockIn Thin Hand"
+        ],
+        "typographicSubfamily": [
+          "細體"
+        ],
+        "designer": [
+          "由劉韋辰書寫，王立宇後期製作。",
+          "Written by Liu, Wei-Chen; Created by Wang, Li-Yu."
+        ],
+        "acknowledgments": [
+          "特別感謝justfont設計師團隊指導。",
+          "Special thanks to the justfont designer team for guidance."
+        ],
+        "weightAxes": [],
+        "selectedWeight": 400,
+        "os2WeightClass": 400,
+        "fsType": 0,
+        "classification": "Full-repertoire unhinted traditional handwriting derivative of user-supplied ChenYuluoyan; normal400. Source attribution is not derivative primary name.",
+        "versionNote": "Source file label2.0 and original Version2.100 are recorded in sourceMetadata; derivative primary family is renamed LockIn Thin Hand, original name5 Version2.100 retained."
+      },
+      "conversion": {
+        "fromFormat": "TrueType sfnt",
+        "toFormat": "TrueType sfnt",
+        "performed": true,
+        "formatConversion": false,
+        "tool": "fontTools 4.68.0 glyf.removeHinting plus explicit raw-table assembly",
+        "subset": false,
+        "byteIdentical": false,
+        "glyphOutlinesUnchanged": true,
+        "cmapUnchanged": true,
+        "nameRecordsUnchanged": false,
+        "nonprimaryNameRecordsUnchanged": true,
+        "horizontalMetricsUnchanged": true,
+        "verticalMetricsUnchanged": true,
+        "layoutTablesUnchanged": true,
+        "hintingRemoved": true,
+        "removedTables": [
+          "fpgm",
+          "prep",
+          "cvt "
+        ],
+        "changedTables": [
+          "glyf",
+          "head",
+          "loca",
+          "maxp",
+          "name"
+        ],
+        "maxpPatches": [
+          {
+            "field": "maxZones",
+            "offset": 14,
+            "before": 2,
+            "after": 1
+          },
+          {
+            "field": "maxTwilightPoints",
+            "offset": 16,
+            "before": 2,
+            "after": 0
+          },
+          {
+            "field": "maxStorage",
+            "offset": 18,
+            "before": 56,
+            "after": 0
+          },
+          {
+            "field": "maxFunctionDefs",
+            "offset": 20,
+            "before": 7,
+            "after": 0
+          },
+          {
+            "field": "maxInstructionDefs",
+            "offset": 22,
+            "before": 0,
+            "after": 0
+          },
+          {
+            "field": "maxStackElements",
+            "offset": 24,
+            "before": 1024,
+            "after": 0
+          },
+          {
+            "field": "maxSizeOfInstructions",
+            "offset": 26,
+            "before": 1452,
+            "after": 0
+          }
+        ],
+        "nameChanges": [
+          {
+            "id": 1,
+            "platform": 3,
+            "encoding": 1,
+            "language": 1028,
+            "before": "辰宇落雁體 2.0 Thin",
+            "after": "LockIn Thin Hand"
+          },
+          {
+            "id": 4,
+            "platform": 3,
+            "encoding": 1,
+            "language": 1028,
+            "before": "辰宇落雁體 2.0 細體",
+            "after": "LockIn Thin Hand"
+          },
+          {
+            "id": 16,
+            "platform": 3,
+            "encoding": 1,
+            "language": 1028,
+            "before": "辰宇落雁體 2.0",
+            "after": "LockIn Thin Hand"
+          },
+          {
+            "id": 1,
+            "platform": 3,
+            "encoding": 1,
+            "language": 1033,
+            "before": "ChenYuluoyan 2.0 Thin",
+            "after": "LockIn Thin Hand"
+          },
+          {
+            "id": 3,
+            "platform": 3,
+            "encoding": 1,
+            "language": 1033,
+            "before": "2.100;UKWN;ChenYuluoyan-2.0-Thin",
+            "after": "2.100;LockIn;LockInThinHand-Regular"
+          },
+          {
+            "id": 4,
+            "platform": 3,
+            "encoding": 1,
+            "language": 1033,
+            "before": "ChenYuluoyan-2.0 Thin",
+            "after": "LockIn Thin Hand"
+          },
+          {
+            "id": 6,
+            "platform": 3,
+            "encoding": 1,
+            "language": 1033,
+            "before": "ChenYuluoyan-2.0-Thin",
+            "after": "LockInThinHand-Regular"
+          },
+          {
+            "id": 16,
+            "platform": 3,
+            "encoding": 1,
+            "language": 1033,
+            "before": "ChenYuluoyan 2.0",
+            "after": "LockIn Thin Hand"
+          }
+        ],
+        "unchangedTableHashes": {
+          "DSIG": "cbbc48750debb8535093b3deaf88ac7f4cff87425576a58de2bac754acdb4616",
+          "GDEF": "ad74385f57ce7a4b29894c04822783c4dd9810824e882f7ace2eaec411169608",
+          "GPOS": "8b153d7fd4006d242d7cf7998f4547d8c40f62820da374c1c7e4f180c4d9a44a",
+          "GSUB": "4e3e0e1e61d48553dda5f2f7b3dc2723c9ab56272b0627fa565f184acd82d406",
+          "OS/2": "680867d5ad0747feb572ff9aa9d5dccf2fce4bbbf1576d0ce2dd936123317f53",
+          "cmap": "141f5d6baedd3672bdd59573b26405887cd32b3a7990eb83e19cf345cde7a74f",
+          "gasp": "1acea18a3ce4369c7f1bb27f8c825831793f6ba0f6ca6607453d240e5d27a732",
+          "hhea": "125c49e566debdc48f26829881f9d1489b4777b767060782081bdcd065e4a9e0",
+          "hmtx": "4d1b41ade7dfdcd9b9a79bede5740ff4055624bbf9fb9a2fc14c186dad568027",
+          "post": "c3889017ac3e07a1efcfde773b0926c5fb6eefa644d5c86fa2c4e47780882208",
+          "vhea": "b7ed2806913bac96bb3eebe24dfd33d830a5ae6ff9466c3a075d759f8e4f3ab2",
+          "vmtx": "98fa750c8d1e37c2ee0e4935deccc35f3a59117ac595d3c1b6b0a84d1e614953"
+        },
+        "geometrySha256": "464859f7c9ca31aed35ad37b49679b368ff6c9eeb19ca20fc65c6c59f44a2de9",
+        "geometryContract": "All glyph names/order, numberOfContours, original bounds, simple coordinates/contour endpoints/flags and composite components/transform/placement flags unchanged; only WE_HAVE_INSTRUCTIONS bit may clear.",
+        "note": "Explicitly approved: fontTools glyf.removeHinting removes all per-glyph programs; entire fpgm/prep/cvt tables removed; seven hint-only maxp fields follow fontTools no-hint guidance. Original broken grid-fitting removed, rasterization may differ; not lossless original pixels. Primary names renamed for OFL RFN; SFNT head checksum/directory/loca reflect these approved changes only. Source input unchanged."
+      },
+      "coverage": {
+        "codepoints": 10137,
+        "glyphs": 10250,
+        "codepointSha256": "b6be2f4ce740258aef4e5901eb353b4c4c7398069eca1123383c861228ed7be9",
+        "ascii": {
+          "present": 95,
+          "total": 95,
+          "missingSample": ""
+        },
+        "gb2312Han": {
+          "present": 4333,
+          "total": 6763,
+          "missingSample": "丌专业丛东丝丢两严丧丬临为丽举乇义乌乐乔习乡书买亏亚产亩亲亵亿仅仑仓仪仫们伛伞伟"
+        },
+        "big5Han": {
+          "present": 8055,
+          "total": 13061,
+          "missingSample": "丌丱丳乇乿亃亄亶仈仚仜仩仴伀伂伄伅伒伓伔伢伬伭伳伾伿佌佒佖佡佤佫佸佹佽侀侁侂侇侐"
+        },
+        "cjkUnified": {
+          "present": 9097,
+          "total": 20992,
+          "missingSample": "丂丄丅丆丌丒专丗业丛东丝丠丢丣两严丧丩丬丯丱丳临丵丷为丽举乀乁乄乆乇义乊乌乐乑乔"
+        },
+        "simplifiedSample": {
+          "present": 34,
+          "total": 50,
+          "missingSample": "专乐习书凤时梦汉爱简观词诗说读风"
+        },
+        "traditionalSample": {
+          "present": 55,
+          "total": 55,
+          "missingSample": ""
+        },
+        "punctuation": {
+          "present": 55,
+          "total": 56,
+          "missingSample": "・"
+        },
+        "punctuationSample": "，。！？、；：「」『』（）《》〈〉【】〔〕…—–·・“”‘’～－：!?,.;:()[]{}<>/\\@#%&+-=_"
+      },
+      "renderingLimitation": {
+        "sourcePillowError": "too many function definitions; maxFunctionDefs-only140 repair still produces raster overflow/distorted glyphs",
+        "derivativeNativePillow": "passed: all10137 mapped codepoints at16 and48px; six sizes12/16/24/36/56/96 representative samples",
+        "nativeSizeChecks": 30,
+        "nativeCodepointChecks": 20274,
+        "nativeErrors": 0,
+        "nativeBrowserVerified": false,
+        "rasterizationNote": "Explicit removal of faulty source grid fitting changes rasterization. Original outlines/metrics preserved, not original pixels. Native browser/Canvas export still unverified."
+      },
+      "sourceMetadata": {
+        "family": "ChenYuluoyan 2.0 Thin",
+        "families": [
+          "辰宇落雁體 2.0 Thin",
+          "ChenYuluoyan 2.0 Thin"
+        ],
+        "fullNames": [
+          "辰宇落雁體 2.0 細體",
+          "ChenYuluoyan-2.0 Thin"
+        ],
+        "postScriptNames": [
+          "ChenYuluoyan-2.0-Thin"
+        ],
+        "version": [
+          "Version 2.100"
+        ],
+        "subfamilies": [
+          "Regular"
+        ],
+        "typographicFamily": [
+          "辰宇落雁體 2.0",
+          "ChenYuluoyan 2.0"
+        ],
+        "typographicSubfamily": [
+          "細體"
+        ],
+        "designer": [
+          "由劉韋辰書寫，王立宇後期製作。",
+          "Written by Liu, Wei-Chen; Created by Wang, Li-Yu."
+        ],
+        "acknowledgments": [
+          "特別感謝justfont設計師團隊指導。",
+          "Special thanks to the justfont designer team for guidance."
+        ],
+        "weightAxes": [],
+        "selectedWeight": 400,
+        "os2WeightClass": 400,
+        "fsType": 0,
+        "classification": "Traditional-Chinese natural thin handwriting; file style is Regular 400, not a synthetic weight.",
+        "versionNote": "Downloaded filename/family label is 2.0; internal name5 is Version 2.100. Neither was rewritten."
+      }
+    },
+    {
+      "id": "yozai",
+      "label": "悠哉·细手写",
+      "cssFamily": "LockIn YozaiLight",
+      "file": "yozai-light.ttf",
+      "format": "truetype",
+      "bytes": 15229134,
+      "sha256": "0efc843308810c04ec394d8af27d0871ada3a9cc4860a226abde88a1bc67b3bd",
+      "sourceUrl": null,
+      "sourceCommit": null,
+      "sourceOriginal": "Yozai-Light.ttf",
+      "sourceBytes": 15229134,
+      "sourceSha256": "0efc843308810c04ec394d8af27d0871ada3a9cc4860a226abde88a1bc67b3bd",
+      "sourceCodepoints": 26006,
+      "sourceGlyphs": 25801,
+      "sourceProvenance": "User-supplied Downloads Yozai-Light.ttf and yozai-font-0.868.zip, pinned locally; upstream repository URL is from embedded metadata/docs, not independently authenticated online.",
+      "upstreamRepository": "https://github.com/lxgw/yozai-font",
+      "upstreamCommit": null,
+      "sourceArchive": {
+        "bytes": 2962816,
+        "sha256": "1a38a82124325fc23921c85c4916d905111644cfff0e0003d9dd9dfda98ad7ab"
+      },
+      "license": {
+        "id": "OFL-1.1",
+        "file": "yozai-OFL.txt",
+        "sha256": "86b3a0b5162848503241d80ea9a309a6459690ba7dc547940758a6a689a53b02",
+        "embeddedCopyright": [
+          "Copyright 2020, 2024 LXGW (https://github.com/lxgw/yozai-font)\r\nOriginal Font Data Copyright (C) Y.OzVox."
+        ],
+        "embeddedGrant": [
+          "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL"
+        ],
+        "copyright": [
+          "Copyright 2020, 2024 LXGW (https://github.com/lxgw/yozai-font)",
+          "Copyright (c) 2021-03-07, Y.Oz (Y.OzVox) (http://yozvox.web.fc2.com), words containing \"Y.Oz\" or \"YOz\" are reserved as font names."
+        ],
+        "reservedFontNames": [
+          "words containing Y.Oz or YOz (OFL header)",
+          "悠哉 (source README)",
+          "Yozai (source README)"
+        ],
+        "provenance": "Byte-exact full OFL.txt from user-supplied yozai-font-0.868.zip / yozai-font-0.868/OFL.txt; not reconstructed.",
+        "upstreamFullLicenseRetrieved": false,
+        "localFullLicenseRetrieved": true,
+        "assessment": "Bundling/embedding unmodified source allowed with complete copyright and OFL notice. No conversion, subset, outline/hint removal or primary-name changes; CSS alias is only an application identifier. RFN declarations from both OFL header and README retained in provenance. Do not sell font alone; artwork needs no watermark/OFL license."
+      },
+      "metadata": {
+        "family": "Yozai Light",
+        "families": [
+          "Yozai Light",
+          "悠哉字体 Light"
+        ],
+        "subfamilies": [
+          "Regular"
+        ],
+        "fullNames": [
+          "Yozai Light",
+          "悠哉字体 Light"
+        ],
+        "version": [
+          "Version 0.868;September 12, 2025"
+        ],
+        "postScriptNames": [
+          "Yozai-Light"
+        ],
+        "designer": [
+          "LXGW / Y.OzVox"
+        ],
+        "typographicFamily": [
+          "Yozai",
+          "悠哉字体"
+        ],
+        "typographicSubfamily": [
+          "Light"
+        ],
+        "weightAxes": [],
+        "os2WeightClass": 300,
+        "selectedWeight": 400,
+        "cssRegisteredWeight": 400,
+        "fsType": 0,
+        "classification": "Upstream Light static handwriting-style font; unchanged physical weight300 outlines mapped to normal400 CSS so existing shared loader/Canvas selects those exact outlines, not synthesized thinning.",
+        "caveats": "Source README: derived from Y.OzFont with component assembly/adjustment and zi2zi model-assisted supplementation since0.860; some Japanese forms and visibly differing supplements remain. Not every glyph is handwritten; not uniform regional forms."
+      },
+      "conversion": {
+        "performed": false,
+        "fromFormat": "TrueType sfnt",
+        "toFormat": "TrueType sfnt",
+        "subset": false,
+        "byteIdentical": true,
+        "formatConversion": false,
+        "nameRecordsUnchanged": true,
+        "hintingRemoved": false,
+        "note": "Byte-exact full downloaded Light TTF copied; all source tables/metadata retained. Regular/Medium not bundled."
+      },
+      "coverage": {
+        "ascii": {
+          "total": 95,
+          "present": 95,
+          "missingSample": ""
+        },
+        "punctuation": {
+          "total": 56,
+          "present": 56,
+          "missingSample": ""
+        },
+        "cjkUnified": {
+          "total": 20992,
+          "present": 20992,
+          "missingSample": ""
+        },
+        "gb2312Han": {
+          "total": 6763,
+          "present": 6763,
+          "missingSample": ""
+        },
+        "big5Han": {
+          "total": 13061,
+          "present": 13061,
+          "missingSample": ""
+        },
+        "codepoints": 26006,
+        "glyphs": 25801,
+        "codepointSha256": "31f99e10879e2d2c4121f6eaf17d5eadd00f3c09c32c09816c9aa794a74cb456",
+        "punctuationSample": "，。！？、；：「」『』（）《》〈〉【】〔〕…—–·・“”‘’～－：!?,.;:()[]{}<>/\\@#%&+-=_"
+      },
+      "sfntChecksum": {
+        "actual": "0x69ccc3d4",
+        "expected": "0xb1b0afba",
+        "adjustment": 0,
+        "note": "Source head.checkSumAdjustment is zero; all 16 individual table checksums valid. Source retained unchanged; browser sanitizer compatibility not verified."
+      },
+      "renderingLimitation": {
+        "nativeCodepointChecks": 52012,
+        "nativeErrors": 0,
+        "nativeSizeChecks": 36,
+        "emptyCodepoints": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          160,
+          8192,
+          8193,
+          8194,
+          8195,
+          12288
+        ],
+        "nativeBrowserVerified": false,
+        "note": "Pillow/FreeType checks are native font evidence, not browser Canvas, PNG export pixels, Safari/iOS or sanitizer acceptance. Preserve source zero whole-font checksum adjustment; all16 table checksums pass."
+      }
+    }
+  ],
+  "formats": [
+    "woff2",
+    "truetype"
+  ],
+  "sourceDefaultsScope": "sourceRepository/sourceCommit are retained defaults for the original five Google Fonts entries only; chenyuluoyan has explicit local-file provenance and null sourceUrl/sourceCommit. Yozai also has explicit local source provenance and null sourceUrl/sourceCommit."
+}

@@ -1,0 +1,28 @@
+{
+  "name": "mediabunny",
+  "version": "1.65.1",
+  "license": "MPL-2.0",
+  "packageUrl": "https://registry.npmjs.org/mediabunny/-/mediabunny-1.65.1.tgz",
+  "sourceUrl": "https://github.com/Vanilagy/mediabunny/tree/v1.65.1",
+  "documentation": "https://mediabunny.dev/guide/converting-media-files",
+  "changes": "Unmodified package dist/bundles/mediabunny.min.cjs, renamed .js; upstream classic global Mediabunny. Original package including TypeScript sources supplied in source.tgz.",
+  "files": [
+    {
+      "file": "mediabunny-1.65.1.min.js",
+      "bytes": 724105,
+      "sha256": "740a83257bcded285d5d08eb2b902ca65de460a9472f8071676bdc6fac5a1e56"
+    },
+    {
+      "file": "mediabunny-1.65.1.source.tgz",
+      "bytes": 2303392,
+      "sha256": "de54266b60cc7fb5408c5d789a0de0bbcd97389b92c5cb8bddf0ac9064298b34"
+    },
+    {
+      "file": "mediabunny-LICENSE.txt",
+      "bytes": 16726,
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+    }
+  ],
+  "registryIntegrity": "sha512-SDyhXooCNd8TYKNLf9jC4o/0I0MTft1pYc5/k4ztkKbGEMvcbYXWrAri5SozEu7DHI8PsG9IfN9XwKmPOg/VkQ==",
+  "registryIntegrityVerified": true
+}
